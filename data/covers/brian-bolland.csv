@@ -1,5 +1,13 @@
-series,start_year,issues,note
-Batman: The Killing Joke,1988,1,
-Camelot 3000,1982,1-12,
-Animal Man,1988,1-63,
-Wonder Woman,1987,63-100,
+series,start_year,issues,note,variant
+Batman: The Killing Joke,1988,1,,
+Camelot 3000,1982,1-12,,
+Animal Man,1988,1-63,,
+Wonder Woman,1987,63-100,,
+Batman: One Bad Day: The Riddler,,1,Bolland's 1:100 variant for One Bad Day: The Riddler.,1:100
+Batman: One Bad Day: Two-Face,,1,Bolland's 1:100 variant for One Bad Day: Two-Face.,1:100
+Batman: One Bad Day: Penguin,,1,Bolland's 1:100 variant for One Bad Day: Penguin.,1:100
+Batman: One Bad Day: Mr. Freeze,,1,Bolland's variant for One Bad Day: Mr. Freeze.,1:100
+Batman: One Bad Day: Catwoman,,1,Bolland's 1:100 variant for One Bad Day: Catwoman.,1:100
+Batman: One Bad Day: Bane,,1,Bolland's 1:100 variant for One Bad Day: Bane.,1:100
+Batman: One Bad Day: Ra's al Ghul,,1,Bolland's 1:100 variant for One Bad Day: Ra's al Ghul.,1:100
+Batman: One Bad Day: Clayface,,1,Bolland's 1:100 variant for One Bad Day: Clayface.,1:100

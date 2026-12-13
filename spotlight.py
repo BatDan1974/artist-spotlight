@@ -152,11 +152,11 @@ def person_issue_ids(pid: int) -> list[int]:
 ISSUE_FIELDS = "id,name,issue_number,cover_date,store_date,image,associated_images,volume,person_credits,deck,site_detail_url"
 
 
-def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "") -> dict | None:
+def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "", hint: str = "") -> dict | None:
     """Card details for an issue, or None if Comic Vine doesn't confirm this artist drew its cover."""
     issue = cv_get(f"issue/4000-{iid}/", field_list=ISSUE_FIELDS)["results"]
     roles = [c.get("role", "") for c in issue.get("person_credits") or [] if int(c.get("id") or 0) == pid]
-    img = cover_image_for(issue, pid, slot["artist"]) if any("cover" in r.lower() for r in roles) else None
+    img = cover_image_for(issue, pid, slot["artist"], hint) if any("cover" in r.lower() for r in roles) else None
     if not img:
         return None
     vol = issue.get("volume") or {}
@@ -212,23 +212,33 @@ def curated_entries(slot: dict) -> list[dict] | None:
             continue
         for n in expand_issues(r.get("issues") or "1"):
             entries.append({"series": r["series"], "year": r.get("start_year", ""), "issue": n,
-                            "note": r.get("note", "")})
+                            "note": r.get("note", ""), "variant": r.get("variant", "")})
     return entries
 
 
 def find_volume(series: str, year: str) -> int | None:
     key = f"{series}|{year}"
     cache = load_json(DATA / "volumes.json", {})
-    if key in cache:
+    if cache.get(key):
         return cache[key]
-    res = cv_get("volumes/", filter=f"name:{series}", field_list="id,name,start_year,count_of_issues")["results"]
-    exact = [v for v in res if v["name"].lower() == series.lower()] or res
-    if year:
-        exact = [v for v in exact if str(v.get("start_year") or "") == year] or []
-    exact.sort(key=lambda v: -(v.get("count_of_issues") or 0))
-    vid = exact[0]["id"] if exact else None
-    cache[key] = vid
-    save_json(DATA / "volumes.json", cache)
+    fields = "id,name,start_year,count_of_issues"
+    res = cv_get("volumes/", filter=f"name:{series}", field_list=fields)["results"]
+    if not res:  # Comic Vine punctuates some titles differently ("Batman - One Bad Day: ...")
+        res = cv_get("search/", query=series, resources="volume", field_list=fields, limit=20)["results"]
+    words = set(re.findall(r"[a-z0-9']+", series.lower())) - {"the", "a", "of"}
+
+    def score(v):
+        name = v["name"].lower()
+        return (name == series.lower(),
+                len(words & set(re.findall(r"[a-z0-9']+", name))),
+                not year or str(v.get("start_year") or "") == year,
+                v.get("count_of_issues") or 0)
+    res = [v for v in res if not year or str(v.get("start_year") or "") == year]
+    res = [v for v in res if len(words & set(re.findall(r"[a-z0-9']+", v["name"].lower()))) >= max(1, len(words) - 1)]
+    vid = max(res, key=score)["id"] if res else None
+    if vid:
+        cache[key] = vid
+        save_json(DATA / "volumes.json", cache)
     return vid
 
 
@@ -248,7 +258,7 @@ def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_
     for e in pool[:max_tries]:
         vid = find_volume(e["series"], e["year"])
         iid = find_issue(vid, e["issue"]) if vid else None
-        cover = cover_from_issue(iid, pid, slot, e["note"]) if iid and iid not in used else None
+        cover = cover_from_issue(iid, pid, slot, e["note"], e.get("variant", "")) if iid and iid not in used else None
         key = f"{e['series']}|{e['year']}|{e['issue']}"
         done.add(key)
         if cover:
@@ -283,7 +293,7 @@ def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
     raise RuntimeError(f"No usable {slot['artist']} cover found in {max_tries} tries (person {pid}, pool {len(pool)})")
 
 
-def cover_image_for(issue: dict, pid: int, artist: str) -> str | None:
+def cover_image_for(issue: dict, pid: int, artist: str, hint: str = "") -> str | None:
     """The cover this artist actually drew.
 
     Comic Vine credits variant-cover artists with the same "cover" role as the main cover artist,
@@ -299,7 +309,7 @@ def cover_image_for(issue: dict, pid: int, artist: str) -> str | None:
     for extra in issue.get("associated_images") or []:
         caption = (extra.get("caption") or "").lower()
         url = extra.get("original_url") or ""
-        if name in caption and url:
+        if url and (name in caption or (hint and hint.lower() in caption)):
             return url
     return None
 
