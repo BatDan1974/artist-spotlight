@@ -1,1 +1,68 @@
-{}
+{
+  "2026-12-14": {
+    "kind": "spotlight",
+    "artist": "Brian Bolland",
+    "issue_id": 32475,
+    "series": "Animal Man",
+    "number": "21",
+    "url": "https://comicvine.gamespot.com/animal-man-21-tooth-and-claw/4000-32475/",
+    "image": "public/posts/2026-12-14.jpg",
+    "caption": "public/posts/2026-12-14.txt",
+    "published": false
+  },
+  "2026-12-15": {
+    "kind": "spotlight",
+    "artist": "Jock",
+    "issue_id": "archive-1305",
+    "series": "Invincible",
+    "number": "1",
+    "url": "https://jock-archive.vercel.app",
+    "image": "public/posts/2026-12-15.jpg",
+    "caption": "public/posts/2026-12-15.txt",
+    "published": false
+  },
+  "2026-12-16": {
+    "kind": "spotlight",
+    "artist": "Frank Miller",
+    "issue_id": 48791,
+    "series": "300",
+    "number": "2",
+    "url": "https://comicvine.gamespot.com/300-2-duty/4000-48791/",
+    "image": "public/posts/2026-12-16.jpg",
+    "caption": "public/posts/2026-12-16.txt",
+    "published": false
+  },
+  "2026-12-17": {
+    "kind": "spotlight",
+    "artist": "Mike Allred",
+    "issue_id": 96990,
+    "series": "Madman Comics",
+    "number": "18",
+    "url": "https://comicvine.gamespot.com/madman-comics-18-the-g-men-from-hell-part-2/4000-96990/",
+    "image": "public/posts/2026-12-17.jpg",
+    "caption": "public/posts/2026-12-17.txt",
+    "published": false
+  },
+  "2026-12-18": {
+    "kind": "spotlight",
+    "artist": "Neal Adams",
+    "issue_id": 233864,
+    "series": "Batman: Odyssey",
+    "number": "3",
+    "url": "https://comicvine.gamespot.com/batman-odyssey-3-part-3/4000-233864/",
+    "image": "public/posts/2026-12-18.jpg",
+    "caption": "public/posts/2026-12-18.txt",
+    "published": false
+  },
+  "2026-12-19": {
+    "kind": "spotlight",
+    "artist": "Norm Breyfogle",
+    "issue_id": 34258,
+    "series": "Batman",
+    "number": "463",
+    "url": "https://comicvine.gamespot.com/batman-463-spirit-of-the-beast-part-two-ghost/4000-34258/",
+    "image": "public/posts/2026-12-19.jpg",
+    "caption": "public/posts/2026-12-19.txt",
+    "published": false
+  }
+}
