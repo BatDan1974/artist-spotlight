@@ -49,6 +49,28 @@ BLUE = (23, 150, 210)
 GOLD = (255, 200, 61)
 PANEL = (15, 26, 39)
 PANEL_LINE = (31, 51, 71)
+
+# Colour themes. "theme" in config.json picks one; "midnight" is the original Hellblazer-style look.
+THEMES = {
+    "midnight": dict(BG_TOP=(6, 9, 14), BG_BOTTOM=(13, 27, 42), MUTED=(138, 151, 166), BLUE=(23, 150, 210),
+                     GOLD=(255, 200, 61), PANEL=(15, 26, 39), PANEL_LINE=(31, 51, 71)),
+    "batdan-blue": dict(BG_TOP=(8, 52, 128), BG_BOTTOM=(18, 110, 196), MUTED=(190, 214, 240), BLUE=(255, 200, 61),
+                        GOLD=(255, 200, 61), PANEL=(10, 45, 110), PANEL_LINE=(60, 120, 200)),
+    "crimson": dict(BG_TOP=(92, 6, 18), BG_BOTTOM=(176, 20, 34), MUTED=(245, 190, 190), BLUE=(255, 206, 70),
+                    GOLD=(255, 206, 70), PANEL=(80, 6, 16), PANEL_LINE=(150, 40, 50)),
+    "pop-purple": dict(BG_TOP=(40, 10, 80), BG_BOTTOM=(118, 32, 160), MUTED=(214, 190, 240), BLUE=(255, 222, 0),
+                       GOLD=(255, 222, 0), PANEL=(36, 10, 70), PANEL_LINE=(110, 60, 160)),
+}
+
+
+def apply_theme(name: str | None) -> None:
+    globals().update(THEMES.get(name or "midnight", THEMES["midnight"]))
+
+
+def load_themed_config() -> dict:
+    cfg = load_config()
+    apply_theme(cfg.get("theme"))
+    return cfg
 ANTON, BOLD, SEMI, MED, ITALIC = (
     "Anton-Regular.ttf", "FiraSans-Bold.ttf", "FiraSans-SemiBold.ttf", "FiraSans-Medium.ttf", "FiraSans-Italic.ttf",
 )
@@ -506,7 +528,7 @@ def week_dots(d, weekday: int):
         cx = x - r
         if lit:
             d.ellipse((cx - r, 1314 - r, cx + r, 1314 + r), fill=BLUE)
-        d.text((cx, 1324), label, font=font(BOLD, 24), fill=WHITE if lit else MUTED, anchor="ms")
+        d.text((cx, 1324), label, font=font(BOLD, 24), fill=(BG_TOP if sum(BLUE) > 500 else WHITE) if lit else MUTED, anchor="ms")
         x -= 2 * r + 10
 
 
@@ -642,7 +664,7 @@ def collection_caption(item: dict, cfg: dict) -> str:
 # --------------------------------------------------------------------------- commands
 
 def cmd_prepare(args):
-    cfg = load_config()
+    cfg = load_themed_config()
     day = today_for(cfg, args.date)
     key = day.isoformat()
     history = load_json(HISTORY, {})
@@ -741,7 +763,9 @@ def cmd_refresh_token(args):
 
 def cmd_preview(args):
     """Offline render with a local image and made-up details, to check the layout."""
-    cfg = load_config()
+    cfg = load_themed_config()
+    if getattr(args, "theme", None):
+        apply_theme(args.theme)
     day = date.fromisoformat(args.date)
     wd = day.weekday()
     pic = Image.open(args.cover_file)
@@ -769,7 +793,8 @@ def main():
     p = sub.add_parser("publish"); p.add_argument("--date"); p.set_defaults(fn=cmd_publish)
     p = sub.add_parser("refresh-token"); p.set_defaults(fn=cmd_refresh_token)
     p = sub.add_parser("preview"); p.add_argument("--date", required=True)
-    p.add_argument("--cover-file", required=True); p.add_argument("--out"); p.set_defaults(fn=cmd_preview)
+    p.add_argument("--cover-file", required=True); p.add_argument("--out"); p.add_argument("--theme")
+    p.set_defaults(fn=cmd_preview)
     args = ap.parse_args()
     try:
         args.fn(args)
