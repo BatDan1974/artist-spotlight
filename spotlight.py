@@ -248,7 +248,7 @@ def find_issue(vid: int, number: str) -> int | None:
     return res[0]["id"] if res else None
 
 
-def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_tries: int = 15) -> dict:
+def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_tries: int = 30) -> dict:
     done = set(load_json(DATA / "curated_used.json", {}).get(slot["artist"], []))
     pool = [e for e in entries if f"{e['series']}|{e['year']}|{e['issue']}" not in done]
     if not pool:
