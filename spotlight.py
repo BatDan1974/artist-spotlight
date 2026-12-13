@@ -212,7 +212,8 @@ def curated_entries(slot: dict) -> list[dict] | None:
             continue
         for n in expand_issues(r.get("issues") or "1"):
             entries.append({"series": r["series"], "year": r.get("start_year", ""), "issue": n,
-                            "note": r.get("note", ""), "variant": r.get("variant", "")})
+                            "note": r.get("note", ""), "variant": r.get("variant", ""),
+                            "first": (r.get("first") or "").lower() in ("yes", "y", "1", "true")})
     return entries
 
 
@@ -254,6 +255,7 @@ def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_
         pool = entries
         done = set()
     random.shuffle(pool)
+    pool.sort(key=lambda e: not e.get("first"))  # rows marked first=yes go out before the random ones
     misses = []
     for e in pool[:max_tries]:
         vid = find_volume(e["series"], e["year"])
