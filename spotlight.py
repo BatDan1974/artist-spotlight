@@ -562,45 +562,58 @@ def render_spotlight(cover: dict, pic: Image.Image, weekday: int, featured: int,
     d = ImageDraw.Draw(img)
     header(img, d, f"{DAY_NAMES[weekday]}  ·  ARTIST SPOTLIGHT", cover["artist"])
 
-    framed(img, (60, 262, 580, 1062), pic)
+    # big cover on the left, comic-book proportions
+    top, bottom = 240, 1250
+    framed(img, (60, top, 60 + int((bottom - top) / 1.545), bottom), pic)
     d = ImageDraw.Draw(img)
 
-    rx, rw = 626, W - 60 - 626
-    draw_tracked(d, rx, 300, "SERIES", font(SEMI, 24), MUTED, 5)
-    f, lines, size = fit_text(cover["series"].upper() or "—", ANTON, rw, 190, [64, 56, 50, 44, 38], 1.08)
-    y = 300
+    rx = 60 + int((bottom - top) / 1.545) + 36
+    rw = W - 60 - rx
+    y = top + 30
+    draw_tracked(d, rx, y, "SERIES", font(SEMI, 22), MUTED, 4)
+    f, lines, size = fit_text(cover["series"].upper() or "—", ANTON, rw, 230, [52, 46, 40, 36, 32, 28], 1.08)
     for ln in lines:
         y += int(size * 1.08)
         d.text((rx, y), ln, font=f, fill=WHITE, anchor="ls")
 
-    y += 70
-    draw_tracked(d, rx, y, "ISSUE", font(SEMI, 24), MUTED, 5)
+    y += 64
+    draw_tracked(d, rx, y, "ISSUE", font(SEMI, 22), MUTED, 4)
     num = f"#{cover['number']}" if cover["number"] else "—"
-    fn = fit_one_line(num, ANTON, rw, [150, 130, 110, 90])
-    y += 150
-    d.text((rx - 4, y), num, font=fn, fill=WHITE, anchor="ls")
+    fn = fit_one_line(num, ANTON, rw, [124, 108, 94, 80, 68])
+    y += fn.size + 4
+    d.text((rx - 3, y), num, font=fn, fill=WHITE, anchor="ls")
     if cover["cover_date"]:
-        y += 48
-        draw_tracked(d, rx, y, nice_date(cover["cover_date"]), font(SEMI, 30), BLUE, 5)
+        y += 46
+        draw_tracked(d, rx, y, nice_date(cover["cover_date"]), font(SEMI, 28), BLUE, 4)
     if cover["publisher"]:
-        y += 44
-        fp = fit_one_line(cover["publisher"].upper(), MED, rw, [28, 24, 20])
+        y += 40
+        fp = fit_one_line(cover["publisher"].upper(), MED, rw, [26, 22, 19])
         d.text((rx, y), cover["publisher"].upper(), font=fp, fill=MUTED, anchor="ls")
+
+    # pinned to the bottom of the column: source credit (Jock Archive), then the counter
+    floor = 1100
+    if str(cover.get("issue_id", "")).startswith("archive-"):
+        fc, cl, cs = fit_text("Image: Jock Archive (jock-archive.vercel.app)", ITALIC, rw, 90, [22, 20, 18], 1.25)
+        cy = floor - 24 - int(len(cl) * cs * 1.25)
+        for i, ln in enumerate(cl):
+            d.text((rx, cy + int((i + 1) * cs * 1.25)), ln, font=fc, fill=MUTED, anchor="ls")
+        floor = cy - 6
+
     label = f"“{cover['title']}”" if cover["title"] else cover.get("variant", "")
-    if label:
-        y += 22
-        ft, tl, ts = fit_text(label, BOLD, rw, 1062 - 150 - y, [34, 30, 26], 1.2)
+    if label and floor - y > 60:
+        y += 20
+        ft, tl, ts = fit_text(label, BOLD, rw, floor - y - 10, [30, 27, 24, 21], 1.2)
         for ln in tl:
             y += int(ts * 1.2)
             d.text((rx, y), ln, font=ft, fill=BLUE, anchor="ls")
 
-    # featured counter, pinned to the bottom of the right column
-    d.line((rx, 940, W - 60, 940), fill=PANEL_LINE, width=2)
-    d.text((rx, 980), f"{surname(cover['artist']).upper()} COVERS", font=font(SEMI, 24), fill=MUTED, anchor="ls")
-    d.text((rx, 1012), "FEATURED SO FAR", font=font(SEMI, 24), fill=MUTED, anchor="ls")
-    d.text((W - 60, 1040), str(featured), font=font(ANTON, 96), fill=GOLD, anchor="rs")
+    d.line((rx, 1110, W - 60, 1110), fill=PANEL_LINE, width=2)
+    d.text((rx, 1150), f"{surname(cover['artist']).upper()} COVERS", font=fit_one_line(
+        f"{surname(cover['artist']).upper()} COVERS", SEMI, rw - 70, [22, 19, 17]), fill=MUTED, anchor="ls")
+    d.text((rx, 1180), "FEATURED", font=font(SEMI, 22), fill=MUTED, anchor="ls")
+    d.text((rx, 1210), "SO FAR", font=font(SEMI, 22), fill=MUTED, anchor="ls")
+    d.text((W - 60, 1250), str(featured), font=font(ANTON, 96), fill=GOLD, anchor="rs")
 
-    quote_panel(d, cover["deck"] or f"Cover art by {cover['artist']}.")
     d.text((60, 1324), cfg.get("handle", ""), font=font(SEMI, 26), fill=BLUE, anchor="ls")
     week_dots(d, weekday)
     return save_card(img, out)
