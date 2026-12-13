@@ -769,6 +769,33 @@ def cmd_rerender(args):
     save_json(HISTORY, history)
 
 
+def cmd_pin(args):
+    """Put a specific issue on a given day, e.g. pin 2026-12-14 "Animal Man" 1988 21."""
+    cfg = load_themed_config()
+    history = load_json(HISTORY, {})
+    day = date.fromisoformat(args.date)
+    slot = cfg["schedule"][DAYS[day.weekday()]]
+    vid = find_volume(args.series, args.year or "")
+    iid = find_issue(vid, args.issue) if vid else None
+    if not iid:
+        raise RuntimeError(f"Comic Vine has no {args.series} ({args.year}) #{args.issue}")
+    entry = {"issue_id": iid, "series": args.series, "number": args.issue}
+    cover = rebuild_cover(entry, slot)
+    _, caption = draw_post(cover, slot, day.weekday(), featured_before(history, slot["artist"], args.date) + 1,
+                           cfg, args.date)
+    (POSTS / f"{args.date}.txt").write_text(caption + "\n", encoding="utf-8")
+    history[args.date] = {"kind": "spotlight", "artist": slot["artist"], "issue_id": cover["issue_id"],
+                          "series": cover["series"], "number": cover["number"], "url": cover["url"],
+                          "cover": cover, "image": f"public/posts/{args.date}.jpg",
+                          "caption": f"public/posts/{args.date}.txt", "published": False}
+    save_json(HISTORY, history)
+    key = f"{args.series}|{args.year or ''}|{args.issue}"
+    allused = load_json(DATA / "curated_used.json", {})
+    allused[slot["artist"]] = sorted(set(allused.get(slot["artist"], [])) | {key})
+    save_json(DATA / "curated_used.json", allused)
+    print(f"pinned {args.date}: {cover['series']} #{cover['number']}")
+
+
 def write_next_post(key, entry, caption):
     md = [f"# Next spotlight post: {key}", "", f"![card]({entry['image']})", "", "## Caption", "",
           "```", caption, "```", ""]
@@ -857,6 +884,8 @@ def main():
     p = sub.add_parser("prepare"); p.add_argument("--date"); p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_prepare)
     p = sub.add_parser("publish"); p.add_argument("--date"); p.set_defaults(fn=cmd_publish)
+    p = sub.add_parser("pin"); p.add_argument("date"); p.add_argument("series"); p.add_argument("year")
+    p.add_argument("issue"); p.set_defaults(fn=cmd_pin)
     p = sub.add_parser("rerender"); p.add_argument("dates", nargs="+"); p.set_defaults(fn=cmd_rerender)
     p = sub.add_parser("refresh-token"); p.set_defaults(fn=cmd_refresh_token)
     p = sub.add_parser("preview"); p.add_argument("--date", required=True)
