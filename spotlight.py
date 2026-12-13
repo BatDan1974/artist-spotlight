@@ -137,8 +137,14 @@ def person_issue_ids(pid: int) -> list[int]:
     cached = load_json(cache, None)
     if cached and time.time() - cached["fetched"] < 7 * 86400:
         return cached["issues"]
-    body = cv_get(f"person/4040-{pid}/", field_list="id,name,issue_credits")
-    issues = [i["id"] for i in body["results"].get("issue_credits") or []]
+    res = cv_get(f"person/4040-{pid}/")["results"]
+    issues = []
+    for field in ("issue_credits", "issues"):
+        issues += [i["id"] for i in res.get(field) or [] if isinstance(i, dict) and i.get("id")]
+    issues = list(dict.fromkeys(issues))
+    if not issues:
+        lists = {k: len(v) for k, v in res.items() if isinstance(v, list)}
+        raise RuntimeError(f"Comic Vine person {pid} ({res.get('name')}) has no issue credits; list fields: {lists}")
     save_json(cache, {"fetched": time.time(), "issues": issues})
     return issues
 
