@@ -5,13 +5,59 @@
   "branch": "main",
   "api_version": "v23.0",
   "schedule": {
-    "mon": {"artist": "Brian Bolland", "comicvine_id": null, "hashtags": ["#brianbolland"]},
-    "tue": {"artist": "Jock", "comicvine_id": null, "hashtags": ["#jock", "#jockart"]},
-    "wed": {"artist": "Frank Miller", "comicvine_id": null, "hashtags": ["#frankmiller"]},
-    "thu": {"artist": "Mike Allred", "comicvine_id": null, "hashtags": ["#mikeallred", "#allred"]},
-    "fri": {"artist": "Neal Adams", "comicvine_id": null, "hashtags": ["#nealadams"]},
-    "sat": {"artist": "Norm Breyfogle", "comicvine_id": null, "hashtags": ["#normbreyfogle", "#breyfogle"]},
-    "sun": "collection"
+    "mon": {
+      "artist": "Brian Bolland",
+      "comicvine_id": null,
+      "hashtags": [
+        "#brianbolland"
+      ]
+    },
+    "tue": {
+      "artist": "Jock",
+      "comicvine_id": null,
+      "hashtags": [
+        "#jock",
+        "#jockart"
+      ]
+    },
+    "wed": {
+      "artist": "Frank Miller",
+      "comicvine_id": null,
+      "hashtags": [
+        "#frankmiller"
+      ]
+    },
+    "thu": {
+      "artist": "Mike Allred",
+      "comicvine_id": null,
+      "hashtags": [
+        "#mikeallred",
+        "#allred"
+      ]
+    },
+    "fri": {
+      "artist": "Neal Adams",
+      "comicvine_id": null,
+      "hashtags": [
+        "#nealadams"
+      ]
+    },
+    "sat": {
+      "artist": "Norm Breyfogle",
+      "comicvine_id": null,
+      "hashtags": [
+        "#normbreyfogle",
+        "#breyfogle"
+      ]
+    },
+    "sun": {
+      "artist": "Lee Bermejo",
+      "comicvine_id": null,
+      "hashtags": [
+        "#leebermejo",
+        "#bermejo"
+      ]
+    }
   },
   "hashtags": [
     "#artistspotlight",

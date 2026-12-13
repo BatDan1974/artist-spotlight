@@ -10,9 +10,9 @@ A daily Instagram post for **@batdan_d**, built and published by GitHub Actions.
 | Thu | Mike Allred |
 | Fri | Neal Adams |
 | Sat | Norm Breyfogle |
-| Sun | From the collection: your own comic art and sketch covers |
+| Sun | Lee Bermejo |
 
-Monday to Saturday, a random cover by that day's artist is picked from Comic Vine. A cover isn't repeated until every one of that artist's covers has been used. Each day the workflow:
+Each day, a random cover by that day's artist is picked from Comic Vine. A cover isn't repeated until every one of that artist's covers has been used. Each day the workflow:
 
 1. builds a branded card (same look as the Hellblazer countdown) and a caption
 2. commits both to `public/posts/`
