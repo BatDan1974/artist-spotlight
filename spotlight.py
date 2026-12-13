@@ -273,8 +273,54 @@ def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_
     raise RuntimeError(f"None of {len(pool[:max_tries])} listed {slot['artist']} covers worked: {misses}")
 
 
+# ---- the Jock Archive (jock-archive.vercel.app): a fan-built catalogue with exact cover images
+
+SKIP_NOTES = ("collected", "hardcover", "deluxe", "ashcan", "box art", "advance copy", "tpb", "one-shot: hc",
+              "one-shot: sc", "blank sketch", "playing card", "bookplate")
+
+
+def archive_date(raw: str) -> str:
+    for fmt in ("%d %b %Y", "%b %Y"):
+        try:
+            return datetime.strptime(raw.strip().title(), fmt).date().isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+def pick_from_archive(slot: dict, used: set) -> dict:
+    r = requests.get(slot["archive_url"], headers=UA, timeout=60)
+    r.raise_for_status()
+    pool = []
+    for x in r.json():
+        notes = (x.get("Notes") or "").strip()
+        img = re.search(r"\((https?:[^)]+)\)", x.get("Image of art") or "")
+        if (x.get("Category") != "Comics" or "Cover Artist" not in (x.get("Credits") or [])
+                or (x.get("Edition") or "First Printing") != "First Printing" or not img
+                or not x.get("Issue Number") or any(k in notes.lower() for k in SKIP_NOTES)):
+            continue
+        pool.append({
+            "issue_id": f"archive-{x['id']}",
+            "series": x.get("Name", "").strip(),
+            "number": str(x.get("Issue Number")).strip(),
+            "title": "",
+            "cover_date": archive_date(x.get("Date of publication/print") or ""),
+            "publisher": x.get("Publisher") or "",
+            "deck": notes,
+            "image_url": img.group(1),
+            "url": slot["archive_url"].split("/api/")[0],
+            "artist": slot["artist"],
+        })
+    if not pool:
+        raise RuntimeError(f"The archive at {slot['archive_url']} returned no usable covers")
+    fresh = [c for c in pool if c["issue_id"] not in used] or pool
+    return random.choice(fresh)
+
+
 def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
-    """Use the artist's curated list if there is one, otherwise any confirmed cover on Comic Vine."""
+    """Use the artist's archive or curated list if there is one, otherwise any confirmed cover on Comic Vine."""
+    if slot.get("archive_url"):
+        return pick_from_archive(slot, used)
     pid = person_id(slot)
     entries = curated_entries(slot)
     if entries:
@@ -564,7 +610,9 @@ def spotlight_caption(cover: dict, slot: dict, cfg: dict) -> str:
         parts.append(cover["deck"])
     parts += [
         f"Got a favourite {surname(cover['artist'])} cover? Drop it in the comments 👇",
-        "Cover image and issue details via Comic Vine (comicvine.gamespot.com).",
+        ("Cover image and details via the Jock Archive (jock-archive.vercel.app)."
+         if str(cover.get("issue_id", "")).startswith("archive-")
+         else "Cover image and issue details via Comic Vine (comicvine.gamespot.com)."),
         " ".join(slot.get("hashtags", []) + cfg.get("hashtags", [])),
     ]
     return "\n\n".join(parts)

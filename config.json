@@ -18,7 +18,8 @@
       "hashtags": [
         "#jock",
         "#jockart"
-      ]
+      ],
+      "archive_url": "https://jock-archive.vercel.app/api/records"
     },
     "wed": {
       "artist": "Frank Miller",
