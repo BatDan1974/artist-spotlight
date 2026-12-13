@@ -1,24 +1,50 @@
 {
   "Brian Bolland": [
-    "Animal Man|1988|21"
+    "Animal Man|1988|21",
+    "Animal Man|1988|29"
   ],
   "Frank Miller": [
     "300|1998|2",
     "Daredevil|1964|191",
+    "Sin City: Hell and Back|1999|6",
     "Wolverine|1982|1"
   ],
   "Mike Allred": [
+    "Batman '66|2013|18",
     "Batman '66|2013|24",
+    "Batman '66|2013|25",
+    "Batman '66|2013|6",
+    "Batman '66|2013|8",
+    "Batman: Dark Age||1",
+    "Bug! The Adventures of Forager|2017|1",
+    "Madman Atomic Comics|2007|12",
+    "Madman Comics|1994|10",
+    "Madman Comics|1994|12",
     "Madman Comics|1994|18",
+    "Red Rocket 7|1997|2",
+    "Silver Surfer|2014|10",
+    "Silver Surfer|2014|12",
+    "Silver Surfer|2014|8",
+    "Silver Surfer|2014|9",
     "Silver Surfer|2016|4",
-    "X-Statix|2002|15"
+    "X-Force|1991|122",
+    "X-Statix|2002|15",
+    "X-Statix|2002|20",
+    "X-Statix|2002|4"
   ],
   "Neal Adams": [
     "Batman: Odyssey|2010|3",
     "Batman|1940|204",
-    "Batman|1940|224"
+    "Batman|1940|224",
+    "Batman|1940|237",
+    "Detective Comics|1937|392"
   ],
   "Norm Breyfogle": [
-    "Batman|1940|463"
+    "Anarky|1999|8",
+    "Batman|1940|463",
+    "Batman|1940|464"
+  ],
+  "Lee Bermejo": [
+    "The Joker: The Man Who Stopped Laughing|2022|3"
   ]
 }

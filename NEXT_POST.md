@@ -1,18 +1,20 @@
-# Next spotlight post: 2026-12-19
+# Next spotlight post: 2026-12-20
 
-![card](public/posts/2026-12-19.jpg)
+![card](public/posts/2026-12-20.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: NORM BREYFOGLE
+🎨 ARTIST SPOTLIGHT: LEE BERMEJO
 
-Batman #463 (1991), cover by Norm Breyfogle.
-“Spirit of the Beast Part Two: Ghost”
+The Joker: The Man Who Stopped Laughing #3 (2023), cover by Lee Bermejo.
+“It's Not Funny Anymore; But Doctor, I am the Joker!”
 
-Got a favourite Breyfogle cover? Drop it in the comments 👇
+Lee Bermejo's Santa Joker variant (Cover B). Merry Christmas from Gotham.
+
+Got a favourite Bermejo cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#normbreyfogle #breyfogle #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#leebermejo #bermejo #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
