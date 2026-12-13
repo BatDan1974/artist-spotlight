@@ -1,0 +1,56 @@
+name: Daily artist spotlight
+
+on:
+  schedule:
+    - cron: "7 18 * * *"   # 18:07 UTC = 6pm UK in winter, 7pm in summer
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild today's post even if it already exists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artist-spotlight
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build today's card and caption
+        env:
+          COMICVINE_API_KEY: ${{ secrets.COMICVINE_API_KEY }}
+        run: python spotlight.py prepare ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit the card (Instagram fetches it from GitHub)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public data NEXT_POST.md
+          git commit -m "Spotlight post $(date -u +%F)" || echo "nothing new"
+          git push
+
+      - name: Publish to Instagram (skipped if no token is set)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python spotlight.py publish
+
+      - name: Record that it was published
+        run: |
+          git add data
+          git commit -m "Mark $(date -u +%F) published" || echo "nothing to record"
+          git push

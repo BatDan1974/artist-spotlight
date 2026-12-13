@@ -1,0 +1,33 @@
+{
+  "handle": "@batdan_d",
+  "timezone": "Europe/London",
+  "repo": "BatDan1974/artist-spotlight",
+  "branch": "main",
+  "api_version": "v23.0",
+  "schedule": {
+    "mon": {"artist": "Brian Bolland", "comicvine_id": null, "hashtags": ["#brianbolland"]},
+    "tue": {"artist": "Jock", "comicvine_id": null, "hashtags": ["#jock", "#jockart"]},
+    "wed": {"artist": "Frank Miller", "comicvine_id": null, "hashtags": ["#frankmiller"]},
+    "thu": {"artist": "Mike Allred", "comicvine_id": null, "hashtags": ["#mikeallred", "#allred"]},
+    "fri": {"artist": "Neal Adams", "comicvine_id": null, "hashtags": ["#nealadams"]},
+    "sat": {"artist": "Norm Breyfogle", "comicvine_id": null, "hashtags": ["#normbreyfogle", "#breyfogle"]},
+    "sun": "collection"
+  },
+  "hashtags": [
+    "#artistspotlight",
+    "#comicart",
+    "#comiccovers",
+    "#coverart",
+    "#comicbooks",
+    "#comiccollector",
+    "#comicsofinstagram"
+  ],
+  "sunday_hashtags": [
+    "#originalart",
+    "#comicart",
+    "#sketchcover",
+    "#comicartcollection",
+    "#comiccollector",
+    "#comicsofinstagram"
+  ]
+}
