@@ -705,14 +705,12 @@ def cmd_prepare(args):
         caption = collection_caption(item, cfg)
         entry = {"kind": "collection", "file": item["file"], "title": item.get("title", "")}
     else:
-        used = {h["issue_id"] for h in history.values() if h.get("artist") == slot["artist"] and h.get("issue_id")}
+        used = {h["issue_id"] for k, h in history.items()
+                if k != key and h.get("artist") == slot["artist"] and h.get("issue_id")}
         cover = pick_cover(slot, used)
-        pic = fetch_image(cover["image_url"])
-        featured = len(used) + 1
-        out = render_spotlight(cover, pic, weekday, featured, cfg, POSTS / f"{stem}.jpg")
-        caption = spotlight_caption(cover, slot, cfg)
+        out, caption = draw_post(cover, slot, weekday, featured_before(history, slot["artist"], key) + 1, cfg, stem)
         entry = {"kind": "spotlight", "artist": slot["artist"], "issue_id": cover["issue_id"],
-                 "series": cover["series"], "number": cover["number"], "url": cover["url"]}
+                 "series": cover["series"], "number": cover["number"], "url": cover["url"], "cover": cover}
 
     (POSTS / f"{stem}.txt").write_text(caption + "\n", encoding="utf-8")
     entry.update(image=f"public/posts/{stem}.jpg", caption=f"public/posts/{stem}.txt", published=False)
@@ -720,6 +718,55 @@ def cmd_prepare(args):
     save_json(HISTORY, history)
     write_next_post(key, entry, caption)
     print(f"prepared {out}")
+
+
+def featured_before(history: dict, artist: str, key: str) -> int:
+    """How many of this artist's covers were posted on earlier dates."""
+    return sum(1 for k, h in history.items() if k < key and h.get("artist") == artist)
+
+
+def draw_post(cover: dict, slot: dict, weekday: int, featured: int, cfg: dict, stem: str):
+    pic = fetch_image(cover["image_url"])
+    out = render_spotlight(cover, pic, weekday, featured, cfg, POSTS / f"{stem}.jpg")
+    return out, spotlight_caption(cover, slot, cfg)
+
+
+def rebuild_cover(entry: dict, slot: dict) -> dict:
+    """Re-create the card details for an already-chosen cover (for entries made before details were stored)."""
+    iid = entry["issue_id"]
+    if str(iid).startswith("archive-"):
+        os.environ["ARCHIVE_ID"] = str(iid).split("-", 1)[1]
+        try:
+            return pick_from_archive(slot, set())
+        finally:
+            os.environ.pop("ARCHIVE_ID", None)
+    note = image = hint = ""
+    for e in curated_entries(slot) or []:
+        if e["issue"] == str(entry.get("number")) and e["series"].lower() == str(entry.get("series", "")).lower():
+            note, image, hint = e["note"], e.get("image", ""), e.get("variant", "")
+    cover = cover_from_issue(int(iid), person_id(slot), slot, note, hint, image)
+    if not cover:
+        raise RuntimeError(f"Could not rebuild issue {iid}")
+    return cover
+
+
+def cmd_rerender(args):
+    """Redraw already-chosen posts (same covers) after a design change or a counter fix."""
+    cfg = load_themed_config()
+    history = load_json(HISTORY, {})
+    for key in args.dates:
+        entry = history.get(key)
+        if not entry or entry.get("kind") != "spotlight":
+            print(f"{key}: nothing to redraw")
+            continue
+        day = date.fromisoformat(key)
+        slot = cfg["schedule"][DAYS[day.weekday()]]
+        cover = entry.get("cover") or rebuild_cover(entry, slot)
+        _, caption = draw_post(cover, slot, day.weekday(), featured_before(history, entry["artist"], key) + 1, cfg, key)
+        (POSTS / f"{key}.txt").write_text(caption + "\n", encoding="utf-8")
+        entry["cover"] = cover
+        print(f"redrew {key}")
+    save_json(HISTORY, history)
 
 
 def write_next_post(key, entry, caption):
@@ -810,6 +857,7 @@ def main():
     p = sub.add_parser("prepare"); p.add_argument("--date"); p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_prepare)
     p = sub.add_parser("publish"); p.add_argument("--date"); p.set_defaults(fn=cmd_publish)
+    p = sub.add_parser("rerender"); p.add_argument("dates", nargs="+"); p.set_defaults(fn=cmd_rerender)
     p = sub.add_parser("refresh-token"); p.set_defaults(fn=cmd_refresh_token)
     p = sub.add_parser("preview"); p.add_argument("--date", required=True)
     p.add_argument("--cover-file", required=True); p.add_argument("--out"); p.add_argument("--theme")
