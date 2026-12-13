@@ -7,9 +7,9 @@ Weekly Artist Spotlight YouTube Short (1080x1920, no audio).
 
 Reuses the seven daily cards in public/posts/, adds an intro and an outro with all
 seven covers, and encodes public/shorts/spotlight-YYYY-MM-DD.mp4 with crossfades.
+Ends with the BatDan Like/Subscribe outro (assets/batdan-outro.mp4), which keeps its own sound;
+the rest is silent, so add a track in the YouTube app when you upload.
 A matching .txt holds a ready-to-paste YouTube title, description and tags.
-
-No audio is baked in: add a track in the YouTube app when you upload.
 """
 from __future__ import annotations
 
@@ -155,22 +155,40 @@ def outro_frame(cfg: dict, days: list[date], posts: list[dict], tmp: Path) -> Pa
 
 # --------------------------------------------------------------------------- encode
 
+OUTRO = S.ROOT / "assets" / "batdan-outro.mp4"   # the BatDan Like/Subscribe end card from the design system
+
+
 def encode(frames: list[Path], durations: list[float], out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     inputs: list[str] = []
     for f, dur in zip(frames, durations):
         inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(f)]
-    parts = [f"[{i}:v]scale={SW}:{SH},fps={FPS},setsar=1,format=yuv420p[v{i}]" for i in range(len(frames))]
+    parts = [f"[{i}:v]scale={SW}:{SH},fps={FPS},setsar=1,settb=AVTB,format=yuv420p[v{i}]" for i in range(len(frames))]
     label, running = "v0", durations[0]
     for i in range(1, len(durations)):
         parts.append(f"[{label}][v{i}]xfade=transition=fade:duration={XFADE}:offset={running - XFADE:.3f}[x{i}]")
         label = f"x{i}"
         running += durations[i] - XFADE
-    parts.append(f"[{label}]fade=t=in:st=0:d=0.4,fade=t=out:st={running - 0.5:.3f}:d=0.5[vout]")
-    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[vout]",
+    parts.append(f"[{label}]fade=t=in:st=0:d=0.4[main]")
+    maps = ["-map", "[vout]"]
+    if OUTRO.exists():
+        n = len(frames)
+        inputs += ["-i", str(OUTRO)]
+        start = running - XFADE
+        parts.append(f"[{n}:v]scale={SW}:{SH}:force_original_aspect_ratio=increase,crop={SW}:{SH},"
+                     f"fps={FPS},setsar=1,settb=AVTB,format=yuv420p[outro]")
+        parts.append(f"[main][outro]xfade=transition=fade:duration={XFADE}:offset={start:.3f}[vout]")
+        # the outro keeps its own sound; silence before it
+        parts.append(f"[{n}:a]adelay={int(start * 1000)}:all=1[aout]")
+        maps += ["-map", "[aout]", "-c:a", "aac", "-b:a", "160k"]
+    else:
+        parts.append(f"[main]fade=t=out:st={running - 0.5:.3f}:d=0.5[vout]")
+    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), *maps,
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
            "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart", str(out)]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode:
+        raise RuntimeError(f"ffmpeg failed: {res.stderr[-1500:]}")
 
 
 # --------------------------------------------------------------------------- command
