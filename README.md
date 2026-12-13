@@ -20,7 +20,7 @@ Each day, a random cover by that day's artist is picked from Comic Vine. A cover
 
 It runs every morning at 05:37 UTC (about 5:30am in winter, 6:30am in summer UK time). You can change the time in `.github/workflows/daily.yml`.
 
-Every Sunday, straight after Sunday's card is built, it also makes a weekly YouTube Short of all seven posts in `public/shorts/` (`spotlight-YYYY-MM-DD.mp4`, about 42 seconds, ending with the BatDan Like/Subscribe outro from your design system). Only the outro has sound, so add music in the YouTube app when you upload. Next to it, a `.txt` file has a ready-to-paste title, description and tags.
+Every Sunday, straight after Sunday's card is built, it also makes a weekly YouTube Short of all seven posts in `public/shorts/` (`spotlight-YYYY-MM-DD.mp4`, about 42 seconds, ending with the BatDan Like/Subscribe outro from your design system). It has no sound at all, so add music in the YouTube app when you upload. Next to it, a `.txt` file has a ready-to-paste title, description and tags.
 
 ## One-time setup
 

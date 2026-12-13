@@ -7,8 +7,8 @@ Weekly Artist Spotlight YouTube Short (1080x1920, no audio).
 
 Reuses the seven daily cards in public/posts/, adds an intro and an outro with all
 seven covers, and encodes public/shorts/spotlight-YYYY-MM-DD.mp4 with crossfades.
-Ends with the BatDan Like/Subscribe outro (assets/batdan-outro.mp4), which keeps its own sound;
-the rest is silent, so add a track in the YouTube app when you upload.
+Ends with the BatDan Like/Subscribe outro (assets/batdan-outro.mp4). No sound at all:
+add a track in the YouTube app when you upload.
 A matching .txt holds a ready-to-paste YouTube title, description and tags.
 """
 from __future__ import annotations
@@ -178,9 +178,7 @@ def encode(frames: list[Path], durations: list[float], out: Path) -> None:
         parts.append(f"[{n}:v]scale={SW}:{SH}:force_original_aspect_ratio=increase,crop={SW}:{SH},"
                      f"fps={FPS},setsar=1,settb=AVTB,format=yuv420p[outro]")
         parts.append(f"[main][outro]xfade=transition=fade:duration={XFADE}:offset={start:.3f}[vout]")
-        # the outro keeps its own sound; silence before it
-        parts.append(f"[{n}:a]adelay={int(start * 1000)}:all=1[aout]")
-        maps += ["-map", "[aout]", "-c:a", "aac", "-b:a", "160k"]
+        maps += ["-an"]  # silent throughout, outro included
     else:
         parts.append(f"[main]fade=t=out:st={running - 0.5:.3f}:d=0.5[vout]")
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), *maps,
