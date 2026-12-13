@@ -174,11 +174,12 @@ def person_issue_ids(pid: int) -> list[int]:
 ISSUE_FIELDS = "id,name,issue_number,cover_date,store_date,image,associated_images,volume,person_credits,deck,site_detail_url"
 
 
-def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "", hint: str = "") -> dict | None:
+def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "", hint: str = "", image: str = "") -> dict | None:
     """Card details for an issue, or None if Comic Vine doesn't confirm this artist drew its cover."""
     issue = cv_get(f"issue/4000-{iid}/", field_list=ISSUE_FIELDS)["results"]
     roles = [c.get("role", "") for c in issue.get("person_credits") or [] if int(c.get("id") or 0) == pid]
-    img = cover_image_for(issue, pid, slot["artist"], hint) if any("cover" in r.lower() for r in roles) else None
+    credited = any("cover" in r.lower() for r in roles)
+    img = (image or cover_image_for(issue, pid, slot["artist"], hint)) if credited else None
     if not img:
         return None
     vol = issue.get("volume") or {}
@@ -189,6 +190,8 @@ def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "", hint: str =
     title = clean_text(issue.get("name"))
     if title.lower().replace("#", "").strip() == f"{vol.get('name', '')} {issue.get('issue_number', '')}".lower().strip():
         title = ""  # Comic Vine sometimes just repeats "Series 32" as the story title
+    if re.fullmatch(r"(part|chapter|book)\s+\w+", title, re.I):
+        title = ""
     return {
         "issue_id": issue["id"],
         "series": vol.get("name", ""),
@@ -234,7 +237,7 @@ def curated_entries(slot: dict) -> list[dict] | None:
             continue
         for n in expand_issues(r.get("issues") or "1"):
             entries.append({"series": r["series"], "year": r.get("start_year", ""), "issue": n,
-                            "note": r.get("note", ""), "variant": r.get("variant", ""),
+                            "note": r.get("note", ""), "variant": r.get("variant", ""), "image": r.get("image", ""),
                             "first": (r.get("first") or "").lower() in ("yes", "y", "1", "true")})
     return entries
 
@@ -282,7 +285,7 @@ def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_
     for e in pool[:max_tries]:
         vid = find_volume(e["series"], e["year"])
         iid = find_issue(vid, e["issue"]) if vid else None
-        cover = cover_from_issue(iid, pid, slot, e["note"], e.get("variant", "")) if iid and iid not in used else None
+        cover = cover_from_issue(iid, pid, slot, e["note"], e.get("variant", ""), e.get("image", "")) if iid and iid not in used else None
         key = f"{e['series']}|{e['year']}|{e['issue']}"
         done.add(key)
         if cover:
@@ -298,7 +301,7 @@ def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_
 # ---- the Jock Archive (jock-archive.vercel.app): a fan-built catalogue with exact cover images
 
 SKIP_NOTES = ("collected", "hardcover", "deluxe", "ashcan", "box art", "advance copy", "tpb", "one-shot: hc",
-              "one-shot: sc", "blank sketch", "playing card", "bookplate")
+              "one-shot: sc", "blank sketch", "playing card", "bookplate", "reprint", "facsimile")
 
 
 def archive_date(raw: str) -> str:
@@ -352,7 +355,10 @@ def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
     pid = person_id(slot)
     entries = curated_entries(slot)
     if entries:
-        return pick_curated(slot, entries, used, pid)
+        try:
+            return pick_curated(slot, entries, used, pid)
+        except RuntimeError as exc:
+            print(f"::warning::{exc} — using a random confirmed cover instead")
     not_cover_path = DATA / "not_cover.json"
     not_cover = set(load_json(not_cover_path, []))
     pool = [i for i in person_issue_ids(pid) if i not in used and i not in not_cover]
