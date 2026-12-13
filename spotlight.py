@@ -99,7 +99,7 @@ def surname(name: str) -> str:
 def cv_get(path: str, **params) -> dict:
     key = os.environ.get("COMICVINE_API_KEY")
     if not key:
-        sys.exit("COMICVINE_API_KEY is not set")
+        sys.exit("COMICVINE_API_KEY secret is missing or empty (Settings > Secrets and variables > Actions)")
     params.update(api_key=key, format="json")
     for attempt in range(4):
         r = requests.get(f"{CV_BASE}/{path}", params=params, headers=UA, timeout=45)
@@ -580,7 +580,16 @@ def main():
     p = sub.add_parser("preview"); p.add_argument("--date", required=True)
     p.add_argument("--cover-file", required=True); p.add_argument("--out"); p.set_defaults(fn=cmd_preview)
     args = ap.parse_args()
-    args.fn(args)
+    try:
+        args.fn(args)
+    except SystemExit as exc:
+        if exc.code not in (0, None):
+            print(f"::error::{exc.code}")
+        raise
+    except Exception as exc:
+        # surfaces the real reason on the run's summary page
+        print(f"::error::{type(exc).__name__}: {str(exc)[:900]}".replace("\n", " "))
+        raise
 
 
 if __name__ == "__main__":
