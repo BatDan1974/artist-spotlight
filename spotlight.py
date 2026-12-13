@@ -158,7 +158,7 @@ def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
     if not pool:  # every cover has been featured: start the cycle again
         pool = [i for i in person_issue_ids(pid) if i not in not_cover]
     random.shuffle(pool)
-    fields = "id,name,issue_number,cover_date,store_date,image,volume,person_credits,deck,site_detail_url"
+    fields = "id,name,issue_number,cover_date,store_date,image,associated_images,volume,person_credits,deck,site_detail_url"
     seen = []
     for iid in pool[:max_tries]:
         issue = cv_get(f"issue/4000-{iid}/", field_list=fields)["results"]
@@ -166,8 +166,8 @@ def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
         roles = [c.get("role", "") for c in credits if int(c.get("id") or 0) == pid]
         if len(seen) < 6:
             seen.append(f"{iid}:{roles or [c.get('name') + '=' + c.get('role', '') for c in credits[:3]]}")
-        img = (issue.get("image") or {}).get("original_url") or (issue.get("image") or {}).get("super_url")
-        if any("cover" in r.lower() for r in roles) and img and "image_not_available" not in img:
+        img = cover_image_for(issue, pid, slot["artist"]) if any("cover" in r.lower() for r in roles) else None
+        if img:
             vol = issue.get("volume") or {}
             publisher = ""
             if vol.get("id"):
@@ -190,6 +190,27 @@ def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
     save_json(not_cover_path, sorted(not_cover))
     raise RuntimeError(f"No usable {slot['artist']} cover found in {max_tries} tries "
                        f"(person {pid}, pool {len(pool)}, sample {seen})")
+
+
+def cover_image_for(issue: dict, pid: int, artist: str) -> str | None:
+    """The cover this artist actually drew.
+
+    Comic Vine credits variant-cover artists with the same "cover" role as the main cover artist,
+    but the issue's main image is always the A cover. So: if the artist is the only cover artist,
+    use the main image; otherwise look for a variant image whose caption names them; else skip.
+    """
+    cover_people = {int(c.get("id") or 0) for c in issue.get("person_credits") or []
+                    if "cover" in (c.get("role") or "").lower()}
+    main = (issue.get("image") or {}).get("original_url") or ""
+    if cover_people == {pid} and main and "image_not_available" not in main:
+        return main
+    name = surname(artist).lower()
+    for extra in issue.get("associated_images") or []:
+        caption = (extra.get("caption") or "").lower()
+        url = extra.get("original_url") or ""
+        if name in caption and url:
+            return url
+    return None
 
 
 def fetch_image(url: str) -> Image.Image:
