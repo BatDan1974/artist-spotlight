@@ -9,6 +9,10 @@ on:
         description: "Rebuild today's post even if it already exists"
         type: boolean
         default: false
+      date:
+        description: "Build for a different date, e.g. 2026-12-14 (leave blank for today)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -33,7 +37,7 @@ jobs:
       - name: Build today's card and caption
         env:
           COMICVINE_API_KEY: ${{ secrets.COMICVINE_API_KEY }}
-        run: python spotlight.py prepare ${{ inputs.force && '--force' || '' }}
+        run: python spotlight.py prepare ${{ inputs.force && '--force' || '' }} ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
 
       - name: Commit the card (Instagram fetches it from GitHub)
         run: |
@@ -47,7 +51,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python spotlight.py publish
+        run: python spotlight.py publish ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
 
       - name: Record that it was published
         run: |
