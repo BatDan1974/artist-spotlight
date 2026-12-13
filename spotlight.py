@@ -149,47 +149,138 @@ def person_issue_ids(pid: int) -> list[int]:
     return issues
 
 
+ISSUE_FIELDS = "id,name,issue_number,cover_date,store_date,image,associated_images,volume,person_credits,deck,site_detail_url"
+
+
+def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "") -> dict | None:
+    """Card details for an issue, or None if Comic Vine doesn't confirm this artist drew its cover."""
+    issue = cv_get(f"issue/4000-{iid}/", field_list=ISSUE_FIELDS)["results"]
+    roles = [c.get("role", "") for c in issue.get("person_credits") or [] if int(c.get("id") or 0) == pid]
+    img = cover_image_for(issue, pid, slot["artist"]) if any("cover" in r.lower() for r in roles) else None
+    if not img:
+        return None
+    vol = issue.get("volume") or {}
+    publisher = ""
+    if vol.get("id"):
+        v = cv_get(f"volume/4050-{vol['id']}/", field_list="publisher,start_year")["results"]
+        publisher = (v.get("publisher") or {}).get("name", "")
+    title = clean_text(issue.get("name"))
+    if title.lower().replace("#", "").strip() == f"{vol.get('name', '')} {issue.get('issue_number', '')}".lower().strip():
+        title = ""  # Comic Vine sometimes just repeats "Series 32" as the story title
+    return {
+        "issue_id": issue["id"],
+        "series": vol.get("name", ""),
+        "number": issue.get("issue_number") or "",
+        "title": title,
+        "cover_date": issue.get("cover_date") or issue.get("store_date") or "",
+        "publisher": publisher,
+        "deck": note or clean_text(issue.get("deck"), 220),
+        "image_url": img,
+        "url": issue.get("site_detail_url", ""),
+        "artist": slot["artist"],
+    }
+
+
+# ---- curated lists: data/covers/<artist>.csv
+
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def expand_issues(spec: str) -> list[str]:
+    """'1-63' / '1, 5, 9-12' / '1' -> list of issue numbers as strings."""
+    out = []
+    for part in re.split(r"[,;]", spec):
+        part = part.strip()
+        m = re.fullmatch(r"(\d+)\s*-\s*(\d+)", part)
+        if m:
+            out += [str(n) for n in range(int(m.group(1)), int(m.group(2)) + 1)]
+        elif part:
+            out.append(part.lstrip("#"))
+    return out
+
+
+def curated_entries(slot: dict) -> list[dict] | None:
+    path = DATA / "covers" / f"{slug(slot['artist'])}.csv"
+    if not path.exists():
+        return None
+    with path.open(encoding="utf-8-sig", newline="") as fh:
+        rows = [{k.strip().lower(): (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(fh)]
+    entries = []
+    for r in rows:
+        if not r.get("series") or r["series"].startswith("#"):
+            continue
+        for n in expand_issues(r.get("issues") or "1"):
+            entries.append({"series": r["series"], "year": r.get("start_year", ""), "issue": n,
+                            "note": r.get("note", "")})
+    return entries
+
+
+def find_volume(series: str, year: str) -> int | None:
+    key = f"{series}|{year}"
+    cache = load_json(DATA / "volumes.json", {})
+    if key in cache:
+        return cache[key]
+    res = cv_get("volumes/", filter=f"name:{series}", field_list="id,name,start_year,count_of_issues")["results"]
+    exact = [v for v in res if v["name"].lower() == series.lower()] or res
+    if year:
+        exact = [v for v in exact if str(v.get("start_year") or "") == year] or []
+    exact.sort(key=lambda v: -(v.get("count_of_issues") or 0))
+    vid = exact[0]["id"] if exact else None
+    cache[key] = vid
+    save_json(DATA / "volumes.json", cache)
+    return vid
+
+
+def find_issue(vid: int, number: str) -> int | None:
+    res = cv_get("issues/", filter=f"volume:{vid},issue_number:{number}", field_list="id")["results"]
+    return res[0]["id"] if res else None
+
+
+def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_tries: int = 15) -> dict:
+    done = set(load_json(DATA / "curated_used.json", {}).get(slot["artist"], []))
+    pool = [e for e in entries if f"{e['series']}|{e['year']}|{e['issue']}" not in done]
+    if not pool:
+        pool = entries
+        done = set()
+    random.shuffle(pool)
+    misses = []
+    for e in pool[:max_tries]:
+        vid = find_volume(e["series"], e["year"])
+        iid = find_issue(vid, e["issue"]) if vid else None
+        cover = cover_from_issue(iid, pid, slot, e["note"]) if iid and iid not in used else None
+        key = f"{e['series']}|{e['year']}|{e['issue']}"
+        done.add(key)
+        if cover:
+            allused = load_json(DATA / "curated_used.json", {})
+            allused[slot["artist"]] = sorted(done)
+            save_json(DATA / "curated_used.json", allused)
+            return cover
+        misses.append(f"{e['series']} ({e['year'] or '?'}) #{e['issue']}: "
+                      + ("series not found" if not vid else "issue not found" if not iid else "not confirmed as theirs"))
+    raise RuntimeError(f"None of {len(pool[:max_tries])} listed {slot['artist']} covers worked: {misses}")
+
+
 def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
-    """Random issue where this artist is credited for the cover, not used before."""
+    """Use the artist's curated list if there is one, otherwise any confirmed cover on Comic Vine."""
     pid = person_id(slot)
+    entries = curated_entries(slot)
+    if entries:
+        return pick_curated(slot, entries, used, pid)
     not_cover_path = DATA / "not_cover.json"
     not_cover = set(load_json(not_cover_path, []))
     pool = [i for i in person_issue_ids(pid) if i not in used and i not in not_cover]
     if not pool:  # every cover has been featured: start the cycle again
         pool = [i for i in person_issue_ids(pid) if i not in not_cover]
     random.shuffle(pool)
-    fields = "id,name,issue_number,cover_date,store_date,image,associated_images,volume,person_credits,deck,site_detail_url"
-    seen = []
     for iid in pool[:max_tries]:
-        issue = cv_get(f"issue/4000-{iid}/", field_list=fields)["results"]
-        credits = issue.get("person_credits") or []
-        roles = [c.get("role", "") for c in credits if int(c.get("id") or 0) == pid]
-        if len(seen) < 6:
-            seen.append(f"{iid}:{roles or [c.get('name') + '=' + c.get('role', '') for c in credits[:3]]}")
-        img = cover_image_for(issue, pid, slot["artist"]) if any("cover" in r.lower() for r in roles) else None
-        if img:
-            vol = issue.get("volume") or {}
-            publisher = ""
-            if vol.get("id"):
-                v = cv_get(f"volume/4050-{vol['id']}/", field_list="publisher,start_year")["results"]
-                publisher = (v.get("publisher") or {}).get("name", "")
+        cover = cover_from_issue(iid, pid, slot)
+        if cover:
             save_json(not_cover_path, sorted(not_cover))
-            return {
-                "issue_id": issue["id"],
-                "series": vol.get("name", ""),
-                "number": issue.get("issue_number") or "",
-                "title": clean_text(issue.get("name")),
-                "cover_date": issue.get("cover_date") or issue.get("store_date") or "",
-                "publisher": publisher,
-                "deck": clean_text(issue.get("deck"), 220),
-                "image_url": img,
-                "url": issue.get("site_detail_url", ""),
-                "artist": slot["artist"],
-            }
+            return cover
         not_cover.add(iid)
     save_json(not_cover_path, sorted(not_cover))
-    raise RuntimeError(f"No usable {slot['artist']} cover found in {max_tries} tries "
-                       f"(person {pid}, pool {len(pool)}, sample {seen})")
+    raise RuntimeError(f"No usable {slot['artist']} cover found in {max_tries} tries (person {pid}, pool {len(pool)})")
 
 
 def cover_image_for(issue: dict, pid: int, artist: str) -> str | None:
