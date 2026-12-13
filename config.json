@@ -77,5 +77,6 @@
     "#comiccollector",
     "#comicsofinstagram"
   ],
-  "theme": "batdan-blue"
+  "theme": "batdan-blue",
+  "start_date": "2026-12-14"
 }

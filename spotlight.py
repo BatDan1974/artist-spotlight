@@ -687,8 +687,14 @@ def cmd_prepare(args):
     day = today_for(cfg, args.date)
     key = day.isoformat()
     history = load_json(HISTORY, {})
+    if cfg.get("start_date") and key < cfg["start_date"]:
+        print(f"{key} is before the start date {cfg['start_date']} — nothing to post.")
+        return
     if key in history and not args.force:
         print(f"{key} already prepared: {history[key]['image']}")
+        caption_path = ROOT / history[key]["caption"]
+        if caption_path.exists():  # point NEXT_POST.md at today's ready-made post
+            write_next_post(key, history[key], caption_path.read_text(encoding="utf-8").strip())
         return
     weekday = day.weekday()
     slot = cfg["schedule"][DAYS[weekday]]

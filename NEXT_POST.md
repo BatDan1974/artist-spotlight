@@ -1,20 +1,18 @@
-# Next spotlight post: 2026-12-20
+# Next spotlight post: 2026-12-14
 
-![card](public/posts/2026-12-20.jpg)
+![card](public/posts/2026-12-14.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: LEE BERMEJO
+🎨 ARTIST SPOTLIGHT: BRIAN BOLLAND
 
-The Joker: The Man Who Stopped Laughing #3 (2023), cover by Lee Bermejo.
-“It's Not Funny Anymore; But Doctor, I am the Joker!”
+Animal Man #21 (1990), cover by Brian Bolland.
+“Tooth and Claw”
 
-Lee Bermejo's Santa Joker variant (Cover B). Merry Christmas from Gotham.
-
-Got a favourite Bermejo cover? Drop it in the comments 👇
+Got a favourite Bolland cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#leebermejo #bermejo #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#brianbolland #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
