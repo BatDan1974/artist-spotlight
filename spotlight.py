@@ -313,6 +313,11 @@ def pick_from_archive(slot: dict, used: set) -> dict:
         })
     if not pool:
         raise RuntimeError(f"The archive at {slot['archive_url']} returned no usable covers")
+    want = os.environ.get("ARCHIVE_ID")  # pin a specific archive entry, e.g. for a sample post
+    if want:
+        pinned = [c for c in pool if c["issue_id"] == f"archive-{want}"]
+        if pinned:
+            return pinned[0]
     fresh = [c for c in pool if c["issue_id"] not in used] or pool
     return random.choice(fresh)
 
