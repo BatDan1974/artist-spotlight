@@ -18,7 +18,9 @@ Each day, a random cover by that day's artist is picked from Comic Vine. A cover
 2. commits both to `public/posts/`
 3. publishes to Instagram, if a token is set up; if not, it stops there and you post `NEXT_POST.md` by hand, like Hellblazer
 
-It runs every day at 18:07 UTC. You can change the time in `.github/workflows/daily.yml`.
+It runs every morning at 05:37 UTC (about 5:30am in winter, 6:30am in summer UK time). You can change the time in `.github/workflows/daily.yml`.
+
+Every Sunday, straight after Sunday's card is built, it also makes a weekly YouTube Short of all seven posts in `public/shorts/` (`spotlight-YYYY-MM-DD.mp4`, about 33 seconds, no sound). Next to it, a `.txt` file has a ready-to-paste title, description and tags. Add the music in the YouTube app when you upload.
 
 ## One-time setup
 

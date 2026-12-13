@@ -2,7 +2,7 @@ name: Daily artist spotlight
 
 on:
   schedule:
-    - cron: "7 18 * * *"   # 18:07 UTC = 6pm UK in winter, 7pm in summer
+    - cron: "37 5 * * *"   # 05:37 UTC = 5:37am UK in winter, 6:37am in summer: the day's post is ready by breakfast
   workflow_dispatch:
     inputs:
       force:
@@ -38,6 +38,12 @@ jobs:
         env:
           COMICVINE_API_KEY: ${{ secrets.COMICVINE_API_KEY }}
         run: python spotlight.py prepare ${{ inputs.force && '--force' || '' }} ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
+
+      - name: Install ffmpeg (for the weekly Short)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: On Sundays, build the week's YouTube Short
+        run: python shorts.py --auto ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
 
       - name: Commit the card (Instagram fetches it from GitHub)
         run: |
