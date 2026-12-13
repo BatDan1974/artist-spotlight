@@ -304,9 +304,10 @@ def pick_from_archive(slot: dict, used: set) -> dict:
             "series": x.get("Name", "").strip(),
             "number": str(x.get("Issue Number")).strip(),
             "title": "",
+            "variant": notes,
             "cover_date": archive_date(x.get("Date of publication/print") or ""),
             "publisher": x.get("Publisher") or "",
-            "deck": notes,
+            "deck": "Jock Archive (jock-archive.vercel.app)",
             "image_url": img.group(1),
             "url": slot["archive_url"].split("/api/")[0],
             "artist": slot["artist"],
@@ -557,9 +558,10 @@ def render_spotlight(cover: dict, pic: Image.Image, weekday: int, featured: int,
         y += 44
         fp = fit_one_line(cover["publisher"].upper(), MED, rw, [28, 24, 20])
         d.text((rx, y), cover["publisher"].upper(), font=fp, fill=MUTED, anchor="ls")
-    if cover["title"]:
+    label = f"“{cover['title']}”" if cover["title"] else cover.get("variant", "")
+    if label:
         y += 22
-        ft, tl, ts = fit_text(f"“{cover['title']}”", BOLD, rw, 1062 - 150 - y, [34, 30, 26], 1.2)
+        ft, tl, ts = fit_text(label, BOLD, rw, 1062 - 150 - y, [34, 30, 26], 1.2)
         for ln in tl:
             y += int(ts * 1.2)
             d.text((rx, y), ln, font=ft, fill=BLUE, anchor="ls")
@@ -609,9 +611,10 @@ def spotlight_caption(cover: dict, slot: dict, cfg: dict) -> str:
     line = f"{cover['series']} #{cover['number']}" + (f" ({year})" if year else "")
     parts = [
         f"🎨 ARTIST SPOTLIGHT: {cover['artist'].upper()}",
-        f"{line}, cover by {cover['artist']}." + (f"\n“{cover['title']}”" if cover["title"] else ""),
+        f"{line}, cover by {cover['artist']}." + (f"\n“{cover['title']}”" if cover["title"] else "")
+        + (f"\n{cover['variant']}" if cover.get("variant") else ""),
     ]
-    if cover["deck"]:
+    if cover["deck"] and not str(cover.get("issue_id", "")).startswith("archive-"):
         parts.append(cover["deck"])
     parts += [
         f"Got a favourite {surname(cover['artist'])} cover? Drop it in the comments 👇",
