@@ -8,7 +8,19 @@
     "url": "https://comicvine.gamespot.com/animal-man-29-born-to-be-wild/4000-33383/",
     "image": "public/posts/2026-12-14.jpg",
     "caption": "public/posts/2026-12-14.txt",
-    "published": false
+    "published": false,
+    "cover": {
+      "issue_id": 33383,
+      "series": "Animal Man",
+      "number": "29",
+      "title": "Born to Be Wild",
+      "cover_date": "1990-11-01",
+      "publisher": "DC Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/6/67663/2657567-29.jpg",
+      "url": "https://comicvine.gamespot.com/animal-man-29-born-to-be-wild/4000-33383/",
+      "artist": "Brian Bolland"
+    }
   },
   "2026-12-15": {
     "kind": "spotlight",
@@ -19,7 +31,20 @@
     "url": "https://jock-archive.vercel.app",
     "image": "public/posts/2026-12-15.jpg",
     "caption": "public/posts/2026-12-15.txt",
-    "published": false
+    "published": false,
+    "cover": {
+      "issue_id": "archive-932",
+      "series": "All-Star Batman",
+      "number": "9",
+      "title": "",
+      "variant": "Variant",
+      "cover_date": "2017-06-01",
+      "publisher": "DC",
+      "deck": "Jock Archive (jock-archive.vercel.app)",
+      "image_url": "https://ayzoafyyseyaxersdebl.supabase.co/storage/v1/object/public/Jock/932_All-Star_Batman.webp",
+      "url": "https://jock-archive.vercel.app",
+      "artist": "Jock"
+    }
   },
   "2026-12-16": {
     "kind": "spotlight",
@@ -30,7 +55,19 @@
     "url": "https://comicvine.gamespot.com/sin-city-hell-and-back-6/4000-48376/",
     "image": "public/posts/2026-12-16.jpg",
     "caption": "public/posts/2026-12-16.txt",
-    "published": false
+    "published": false,
+    "cover": {
+      "issue_id": 48376,
+      "series": "Sin City: Hell and Back",
+      "number": "6",
+      "title": "",
+      "cover_date": "1999-12-01",
+      "publisher": "Dark Horse Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/4/42439-6777-48376-1-sin-city-hell-and-b.jpg",
+      "url": "https://comicvine.gamespot.com/sin-city-hell-and-back-6/4000-48376/",
+      "artist": "Frank Miller"
+    }
   },
   "2026-12-17": {
     "kind": "spotlight",
@@ -41,7 +78,19 @@
     "url": "https://comicvine.gamespot.com/madman-comics-12-the-exit-of-dr-boiffard-part-one-/4000-75077/",
     "image": "public/posts/2026-12-17.jpg",
     "caption": "public/posts/2026-12-17.txt",
-    "published": false
+    "published": false,
+    "cover": {
+      "issue_id": 75077,
+      "series": "Madman Comics",
+      "number": "12",
+      "title": "The Exit of Dr. Boiffard, Part One: Burning Bridges",
+      "cover_date": "1999-04-01",
+      "publisher": "Dark Horse Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/4/54432-5391-75077-1-madman-comics.jpg",
+      "url": "https://comicvine.gamespot.com/madman-comics-12-the-exit-of-dr-boiffard-part-one-/4000-75077/",
+      "artist": "Mike Allred"
+    }
   },
   "2026-12-18": {
     "kind": "spotlight",
@@ -52,7 +101,19 @@
     "url": "https://comicvine.gamespot.com/detective-comics-392-i-died-a-thousand-deaths-a-cl/4000-112644/",
     "image": "public/posts/2026-12-18.jpg",
     "caption": "public/posts/2026-12-18.txt",
-    "published": false
+    "published": false,
+    "cover": {
+      "issue_id": 112644,
+      "series": "Detective Comics",
+      "number": "392",
+      "title": "I Died... A Thousand Deaths!; A Clue... Seven-Foot Tall!",
+      "cover_date": "1969-10-31",
+      "publisher": "DC Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/6060/163948-18058-112644-1-detective-comics.jpg",
+      "url": "https://comicvine.gamespot.com/detective-comics-392-i-died-a-thousand-deaths-a-cl/4000-112644/",
+      "artist": "Neal Adams"
+    }
   },
   "2026-12-19": {
     "kind": "spotlight",
@@ -63,7 +124,19 @@
     "url": "https://comicvine.gamespot.com/batman-464-spirit-of-the-beast-part-3-sacrifice/4000-34364/",
     "image": "public/posts/2026-12-19.jpg",
     "caption": "public/posts/2026-12-19.txt",
-    "published": false
+    "published": false,
+    "cover": {
+      "issue_id": 34364,
+      "series": "Batman",
+      "number": "464",
+      "title": "Spirit of the Beast, Part 3: Sacrifice",
+      "cover_date": "1991-07-01",
+      "publisher": "DC Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/4/30873-796-34364-1-batman.jpg",
+      "url": "https://comicvine.gamespot.com/batman-464-spirit-of-the-beast-part-3-sacrifice/4000-34364/",
+      "artist": "Norm Breyfogle"
+    }
   },
   "2026-12-20": {
     "kind": "spotlight",
@@ -74,6 +147,18 @@
     "url": "https://comicvine.gamespot.com/the-joker-the-man-who-stopped-laughing-3-its-not-f/4000-958799/",
     "image": "public/posts/2026-12-20.jpg",
     "caption": "public/posts/2026-12-20.txt",
-    "published": false
+    "published": false,
+    "cover": {
+      "issue_id": 958799,
+      "series": "The Joker: The Man Who Stopped Laughing",
+      "number": "3",
+      "title": "It's Not Funny Anymore; But Doctor, I am the Joker!",
+      "cover_date": "2023-02-01",
+      "publisher": "DC Comics",
+      "deck": "Lee Bermejo's Santa Joker variant (Cover B). Merry Christmas from Gotham.",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/11/110017/9333105-e0200f7d-70c4-4c8c-9110-c4872057959c.jpg",
+      "url": "https://comicvine.gamespot.com/the-joker-the-man-who-stopped-laughing-3-its-not-f/4000-958799/",
+      "artist": "Lee Bermejo"
+    }
   }
 }
