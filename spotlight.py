@@ -143,7 +143,7 @@ def person_issue_ids(pid: int) -> list[int]:
     return issues
 
 
-def pick_cover(slot: dict, used: set[int], max_tries: int = 25) -> dict:
+def pick_cover(slot: dict, used: set[int], max_tries: int = 40) -> dict:
     """Random issue where this artist is credited for the cover, not used before."""
     pid = person_id(slot)
     not_cover_path = DATA / "not_cover.json"
@@ -153,9 +153,13 @@ def pick_cover(slot: dict, used: set[int], max_tries: int = 25) -> dict:
         pool = [i for i in person_issue_ids(pid) if i not in not_cover]
     random.shuffle(pool)
     fields = "id,name,issue_number,cover_date,store_date,image,volume,person_credits,deck,site_detail_url"
+    seen = []
     for iid in pool[:max_tries]:
         issue = cv_get(f"issue/4000-{iid}/", field_list=fields)["results"]
-        roles = [c.get("role", "") for c in issue.get("person_credits") or [] if c.get("id") == pid]
+        credits = issue.get("person_credits") or []
+        roles = [c.get("role", "") for c in credits if int(c.get("id") or 0) == pid]
+        if len(seen) < 6:
+            seen.append(f"{iid}:{roles or [c.get('name') + '=' + c.get('role', '') for c in credits[:3]]}")
         img = (issue.get("image") or {}).get("original_url") or (issue.get("image") or {}).get("super_url")
         if any("cover" in r.lower() for r in roles) and img and "image_not_available" not in img:
             vol = issue.get("volume") or {}
@@ -178,7 +182,8 @@ def pick_cover(slot: dict, used: set[int], max_tries: int = 25) -> dict:
             }
         not_cover.add(iid)
     save_json(not_cover_path, sorted(not_cover))
-    raise RuntimeError(f"No usable {slot['artist']} cover found in {max_tries} tries; run again")
+    raise RuntimeError(f"No usable {slot['artist']} cover found in {max_tries} tries "
+                       f"(person {pid}, pool {len(pool)}, sample {seen})")
 
 
 def fetch_image(url: str) -> Image.Image:
