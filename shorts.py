@@ -212,7 +212,7 @@ def write_meta(cfg: dict, days: list[date], posts: list[dict], out_txt: Path) ->
              for d, p in zip(days, posts)]
     credits = ["Cover details via Comic Vine (comicvine.gamespot.com)."]
     if any(str(p.get("issue_id", "")).startswith("archive-") for p in posts):
-        credits.append("Jock covers via the Jock Archive (jock-archive.vercel.app).")
+        credits.append("Jock covers via the Jock Archive (www.jockumentation.com).")
     desc = ("Seven artists, seven covers: this week's daily Artist Spotlight.\n\n"
             + "\n".join(lines) + "\n\nWhich was your favourite? Tell me in the comments.\n\n"
             + f"A new cover every day on Instagram → {cfg.get('handle', '')}\n"

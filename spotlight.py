@@ -298,7 +298,7 @@ def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_
     raise RuntimeError(f"None of {len(pool[:max_tries])} listed {slot['artist']} covers worked: {misses}")
 
 
-# ---- the Jock Archive (jock-archive.vercel.app): a fan-built catalogue with exact cover images
+# ---- the Jock Archive (www.jockumentation.com): a fan-built catalogue with exact cover images
 
 SKIP_NOTES = ("collected", "hardcover", "deluxe", "ashcan", "box art", "advance copy", "tpb", "one-shot: hc",
               "one-shot: sc", "blank sketch", "playing card", "bookplate", "reprint", "facsimile")
@@ -332,7 +332,7 @@ def pick_from_archive(slot: dict, used: set) -> dict:
             "variant": notes,
             "cover_date": archive_date(x.get("Date of publication/print") or ""),
             "publisher": x.get("Publisher") or "",
-            "deck": "Jock Archive (jock-archive.vercel.app)",
+            "deck": "Jock Archive (www.jockumentation.com)",
             "image_url": img.group(1),
             "url": slot["archive_url"].split("/api/")[0],
             "artist": slot["artist"],
@@ -593,7 +593,7 @@ def render_spotlight(cover: dict, pic: Image.Image, weekday: int, featured: int,
     # pinned to the bottom of the column: source credit (Jock Archive), then the counter
     floor = 1100
     if str(cover.get("issue_id", "")).startswith("archive-"):
-        fc, cl, cs = fit_text("Image: Jock Archive (jock-archive.vercel.app)", ITALIC, rw, 90, [22, 20, 18], 1.25)
+        fc, cl, cs = fit_text("Image: Jock Archive (www.jockumentation.com)", ITALIC, rw, 90, [22, 20, 18], 1.25)
         cy = floor - 24 - int(len(cl) * cs * 1.25)
         for i, ln in enumerate(cl):
             d.text((rx, cy + int((i + 1) * cs * 1.25)), ln, font=fc, fill=MUTED, anchor="ls")
@@ -659,7 +659,7 @@ def spotlight_caption(cover: dict, slot: dict, cfg: dict) -> str:
         parts.append(cover["deck"])
     parts += [
         f"Got a favourite {surname(cover['artist'])} cover? Drop it in the comments 👇",
-        ("Cover image and details via the Jock Archive (jock-archive.vercel.app)."
+        ("Cover image and details via the Jock Archive (www.jockumentation.com)."
          if str(cover.get("issue_id", "")).startswith("archive-")
          else "Cover image and issue details via Comic Vine (comicvine.gamespot.com)."),
         " ".join(slot.get("hashtags", []) + cfg.get("hashtags", [])),
