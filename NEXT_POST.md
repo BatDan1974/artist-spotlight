@@ -1,17 +1,18 @@
-# Next spotlight post: 2026-12-16
+# Next spotlight post: 2026-12-17
 
-![card](public/posts/2026-12-16.jpg)
+![card](public/posts/2026-12-17.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: FRANK MILLER
+🎨 ARTIST SPOTLIGHT: MIKE ALLRED
 
-Sin City: Hell and Back #6 (1999), cover by Frank Miller.
+Madman Comics #12 (1999), cover by Mike Allred.
+“The Exit of Dr. Boiffard, Part One: Burning Bridges”
 
-Got a favourite Miller cover? Drop it in the comments 👇
+Got a favourite Allred cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#frankmiller #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#mikeallred #allred #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
