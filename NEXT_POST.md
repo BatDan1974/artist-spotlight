@@ -1,18 +1,18 @@
-# Next spotlight post: 2026-12-17
+# Next spotlight post: 2026-12-18
 
-![card](public/posts/2026-12-17.jpg)
+![card](public/posts/2026-12-18.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: MIKE ALLRED
+🎨 ARTIST SPOTLIGHT: NEAL ADAMS
 
-Madman Comics #12 (1999), cover by Mike Allred.
-“The Exit of Dr. Boiffard, Part One: Burning Bridges”
+Detective Comics #392 (1969), cover by Neal Adams.
+“I Died... A Thousand Deaths!; A Clue... Seven-Foot Tall!”
 
-Got a favourite Allred cover? Drop it in the comments 👇
+Got a favourite Adams cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#mikeallred #allred #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#nealadams #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
