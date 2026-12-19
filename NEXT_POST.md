@@ -1,18 +1,18 @@
-# Next spotlight post: 2026-12-18
+# Next spotlight post: 2026-12-19
 
-![card](public/posts/2026-12-18.jpg)
+![card](public/posts/2026-12-19.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: NEAL ADAMS
+🎨 ARTIST SPOTLIGHT: NORM BREYFOGLE
 
-Detective Comics #392 (1969), cover by Neal Adams.
-“I Died... A Thousand Deaths!; A Clue... Seven-Foot Tall!”
+Batman #464 (1991), cover by Norm Breyfogle.
+“Spirit of the Beast, Part 3: Sacrifice”
 
-Got a favourite Adams cover? Drop it in the comments 👇
+Got a favourite Breyfogle cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#nealadams #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#normbreyfogle #breyfogle #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
