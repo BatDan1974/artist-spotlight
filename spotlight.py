@@ -810,7 +810,8 @@ def write_next_post(key, entry, caption):
 
 def ig_call(method, path, cfg, **params):
     params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    url = f"https://graph.instagram.com/{cfg.get('api_version', 'v23.0')}/{path}"
+    # Unified-login system-user tokens use graph.facebook.com; older Instagram-login tokens use graph.instagram.com
+    url = f"https://{cfg.get('api_host', 'graph.facebook.com')}/{cfg.get('api_version', 'v23.0')}/{path}"
     r = requests.request(method, url, params=params, timeout=60)
     if r.status_code >= 400:
         raise RuntimeError(f"Instagram API {r.status_code}: {r.text}")
@@ -823,6 +824,10 @@ def cmd_publish(args):
         print("No IG_ACCESS_TOKEN set — skipping auto-publish (post NEXT_POST.md by hand).")
         return
     key = today_for(cfg, args.date).isoformat()
+    start = cfg.get("auto_publish_from") or ""
+    if not start or key < start:
+        print(f"Auto-publishing starts {start or '(not set)'} — {key} is for posting by hand.")
+        return
     history = load_json(HISTORY, {})
     entry = history.get(key)
     if not entry:
@@ -831,7 +836,7 @@ def cmd_publish(args):
     if entry.get("published"):
         print(f"{key} already published ({entry.get('media_id')}).")
         return
-    user = os.environ.get("IG_USER_ID") or ig_call("GET", "me", cfg, fields="user_id")["user_id"]
+    user = os.environ.get("IG_USER_ID") or cfg.get("ig_user_id") or ig_call("GET", "me", cfg, fields="user_id")["user_id"]
     image_url = f"https://raw.githubusercontent.com/{cfg['repo']}/{cfg.get('branch', 'main')}/{entry['image']}"
     for _ in range(12):  # the fresh commit can take a moment to appear on raw.githubusercontent.com
         if requests.head(image_url, timeout=30).status_code == 200:
@@ -850,6 +855,14 @@ def cmd_publish(args):
     entry.update(published=True, media_id=media)
     save_json(HISTORY, history)
     print(f"published {key} as {media}")
+
+
+def cmd_check(args):
+    """Confirm the token can see the Instagram account, without posting anything."""
+    cfg = load_config()
+    user = cfg.get("ig_user_id") or os.environ.get("IG_USER_ID")
+    info = ig_call("GET", user, cfg, fields="username,media_count")
+    print(f"::notice::Instagram connection OK: @{info.get('username')} ({info.get('media_count')} posts)")
 
 
 def cmd_refresh_token(args):
@@ -893,6 +906,7 @@ def main():
     p = sub.add_parser("pin"); p.add_argument("date"); p.add_argument("series"); p.add_argument("year")
     p.add_argument("issue"); p.set_defaults(fn=cmd_pin)
     p = sub.add_parser("rerender"); p.add_argument("dates", nargs="+"); p.set_defaults(fn=cmd_rerender)
+    p = sub.add_parser("check"); p.set_defaults(fn=cmd_check)
     p = sub.add_parser("refresh-token"); p.set_defaults(fn=cmd_refresh_token)
     p = sub.add_parser("preview"); p.add_argument("--date", required=True)
     p.add_argument("--cover-file", required=True); p.add_argument("--out"); p.add_argument("--theme")

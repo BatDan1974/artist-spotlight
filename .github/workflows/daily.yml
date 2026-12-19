@@ -3,6 +3,8 @@ name: Daily artist spotlight
 on:
   schedule:
     - cron: "37 5 * * *"   # 05:37 UTC = 5:37am UK in winter, 6:37am in summer: the day's post is ready by breakfast
+    - cron: "23 9 * * *"   # backups: GitHub sometimes runs schedules late or skips them;
+    - cron: "47 12 * * *"  # each run only builds/posts if today's post isn't done yet
   workflow_dispatch:
     inputs:
       force:
