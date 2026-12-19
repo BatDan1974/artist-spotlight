@@ -27,7 +27,8 @@ import spotlight as S
 SW, SH = 1080, 1920
 SHORTS_DIR = S.ROOT / "public" / "shorts"
 FPS = 30
-D_INTRO, D_CARD, D_OUTRO, XFADE = 2.6, 4.2, 5.0, 0.5
+D_INTRO, D_CARD, D_PICK, D_OUTRO, XFADE = 2.6, 4.2, 5.5, 5.0, 0.5
+PICKS = S.DATA / "picks.csv"   # your pick of the week: week_ending,day  (day = mon..sun or a date)
 
 HASHTAGS = ("#Shorts #ComicArt #ComicCovers #CoverArt #ArtistSpotlight #ComicBooks "
             "#ComicCollector #DCComics #BatDan")
@@ -123,6 +124,75 @@ def card_frame(cfg: dict, post: dict, idx: int, total: int, day: date, tmp: Path
     return save(img, tmp / f"{idx:02d}_{day.isoformat()}.jpg")
 
 
+def pick_for(days: list[date], posts: list[dict]) -> tuple[date, dict] | None:
+    """Your pick of the week from data/picks.csv, if you've made one."""
+    if not PICKS.exists():
+        return None
+    want = None
+    for line in PICKS.read_text(encoding="utf-8").splitlines():
+        parts = [x.strip() for x in line.split(",")]
+        if len(parts) >= 2 and parts[0] == days[-1].isoformat():
+            want = parts[1].lower()
+    if not want:
+        return None
+    for d, p in zip(days, posts):
+        if want in (d.isoformat(), S.DAYS[d.weekday()], S.DAY_NAMES[d.weekday()].lower()):
+            return d, p
+    return None
+
+
+def full_cover(post: dict) -> Image.Image:
+    """The original cover image if it can be fetched, otherwise the cover cut from the card."""
+    url = (post.get("cover") or {}).get("image_url")
+    if url:
+        try:
+            return S.fetch_image(url).convert("RGB")
+        except Exception as exc:  # offline or moved: fall back to the card's copy
+            print(f"(using the card's cover: {exc})")
+    return cover_from_card(S.ROOT / post["image"])
+
+
+def star(d: ImageDraw.ImageDraw, cx: float, cy: float, r: float, fill) -> None:
+    import math
+    pts = []
+    for k in range(10):
+        rad = r if k % 2 == 0 else r * 0.45
+        a = -math.pi / 2 + k * math.pi / 5
+        pts.append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
+    d.polygon(pts, fill=fill)
+
+
+def pick_frame(cfg: dict, day: date, post: dict, tmp: Path) -> Path:
+    img = vgrad()
+    d = ImageDraw.Draw(img)
+    S.draw_tracked(d, SW / 2, 120, "BATDAN'S PICK", S.font(S.ANTON, 92), S.WHITE, 4, "center")
+    label_font = S.font(S.SEMI, 40)
+    S.draw_tracked(d, SW / 2, 186, "OF THE WEEK", label_font, S.GOLD, 8, "center")
+    half = S.tracked_width("OF THE WEEK", label_font, 8) / 2
+    for cx in (SW / 2 - half - 44, SW / 2 + half + 44):
+        star(d, cx, 172, 18, S.GOLD)
+    cover = full_cover(post)
+    cw = 960
+    ch = min(1430, round(cover.height * cw / cover.width))
+    cover = ImageOps.fit(cover, (cw, ch), Image.LANCZOS, centering=(0.5, 0.4))
+    framed = Image.new("RGBA", (cw + 12, ch + 12), S.GOLD + (255,))
+    framed.paste(cover, (6, 6))
+    x, y = (SW - framed.width) // 2, 238
+    shadowed(img, framed, x, y, 30)
+    # gold rosette badge on the top-right corner
+    d = ImageDraw.Draw(img)
+    bx, by, r = x + framed.width - 78, y + 70, 84
+    d.ellipse((bx - r, by - r, bx + r, by + r), fill=S.GOLD, outline=S.WHITE, width=6)
+    d.text((bx, by - 14), "MY", font=S.font(S.ANTON, 42), fill=S.BG_TOP, anchor="mm")
+    d.text((bx, by + 30), "PICK", font=S.font(S.ANTON, 42), fill=S.BG_TOP, anchor="mm")
+    ty = y + framed.height + 70
+    S.draw_tracked(d, SW / 2, ty, post["artist"].upper(), S.font(S.ANTON, 64), S.WHITE, 3, "center")
+    sub = f"{post.get('series', '')} #{post.get('number', '')}"
+    f = S.fit_one_line(sub, S.BOLD, SW - 120, [40, 34, 30, 26])
+    d.text((SW / 2, ty + 58), sub, font=f, fill=S.GOLD, anchor="ms")
+    return save(img, tmp / "98_pick.jpg")
+
+
 def outro_frame(cfg: dict, days: list[date], posts: list[dict], tmp: Path) -> Path:
     img = vgrad()
     S.badge(img, SW // 2 - 80, 110, 160)
@@ -210,11 +280,15 @@ def write_meta(cfg: dict, days: list[date], posts: list[dict], out_txt: Path) ->
         title = f"Artist Spotlight: The Week in Comic Covers | {week_label(days).title()}"
     lines = [f"{S.DAY_NAMES[d.weekday()].title()}: {p['artist']}, {p.get('series', '')} #{p.get('number', '')}"
              for d, p in zip(days, posts)]
+    pick = pick_for(days, posts)
+    pick_line = (f"My pick this week: {pick[1]['artist']}'s {pick[1].get('series', '')} #{pick[1].get('number', '')}. "
+                 "Which was yours? Tell me in the comments." if pick
+                 else "Which was your favourite? Tell me in the comments.")
     credits = ["Cover details via Comic Vine (comicvine.gamespot.com)."]
     if any(str(p.get("issue_id", "")).startswith("archive-") for p in posts):
         credits.append("Jock covers via the Jock Archive (www.jockumentation.com).")
     desc = ("Seven artists, seven covers: this week's daily Artist Spotlight.\n\n"
-            + "\n".join(lines) + "\n\nWhich was your favourite? Tell me in the comments.\n\n"
+            + "\n".join(lines) + "\n\n" + pick_line + "\n\n"
             + f"A new cover every day on Instagram → {cfg.get('handle', '')}\n"
             + "Comic art, reviews & collecting → BatDan on YouTube\n\n"
             + " ".join(credits) + "\n\n" + HASHTAGS)
@@ -240,6 +314,10 @@ def build(week_ending: date, force: bool = False) -> Path | None:
     for k, (d, p) in enumerate(zip(days, posts), 1):
         frames.append(card_frame(cfg, p, k, len(posts), d, tmp))
         durs.append(D_CARD)
+    pick = pick_for(days, posts)
+    if pick:
+        frames.append(pick_frame(cfg, pick[0], pick[1], tmp))
+        durs.append(D_PICK)
     frames.append(outro_frame(cfg, days, posts, tmp))
     durs.append(D_OUTRO)
     encode(frames, durs, out)
