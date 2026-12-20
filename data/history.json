@@ -147,7 +147,7 @@
     "url": "https://comicvine.gamespot.com/the-joker-the-man-who-stopped-laughing-3-its-not-f/4000-958799/",
     "image": "public/posts/2026-12-20.jpg",
     "caption": "public/posts/2026-12-20.txt",
-    "published": false,
+    "published": true,
     "cover": {
       "issue_id": 958799,
       "series": "The Joker: The Man Who Stopped Laughing",
@@ -159,6 +159,7 @@
       "image_url": "https://comicvine.gamespot.com/a/uploads/original/11/110017/9333105-e0200f7d-70c4-4c8c-9110-c4872057959c.jpg",
       "url": "https://comicvine.gamespot.com/the-joker-the-man-who-stopped-laughing-3-its-not-f/4000-958799/",
       "artist": "Lee Bermejo"
-    }
+    },
+    "media_id": "17957430666347428"
   }
 }
