@@ -161,5 +161,28 @@
       "artist": "Lee Bermejo"
     },
     "media_id": "17957430666347428"
+  },
+  "2026-12-21": {
+    "kind": "spotlight",
+    "artist": "Brian Bolland",
+    "issue_id": 34716,
+    "series": "Animal Man",
+    "number": "40",
+    "url": "https://comicvine.gamespot.com/animal-man-40-bear-claw-soup/4000-34716/",
+    "cover": {
+      "issue_id": 34716,
+      "series": "Animal Man",
+      "number": "40",
+      "title": "Bear Claw Soup",
+      "cover_date": "1991-10-01",
+      "publisher": "DC Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/6/67663/2657586-40.jpg",
+      "url": "https://comicvine.gamespot.com/animal-man-40-bear-claw-soup/4000-34716/",
+      "artist": "Brian Bolland"
+    },
+    "image": "public/posts/2026-12-21.jpg",
+    "caption": "public/posts/2026-12-21.txt",
+    "published": false
   }
 }
