@@ -185,5 +185,29 @@
     "caption": "public/posts/2026-12-21.txt",
     "published": true,
     "media_id": "18137624410695414"
+  },
+  "2026-12-22": {
+    "kind": "spotlight",
+    "artist": "Jock",
+    "issue_id": "archive-1464",
+    "series": "Scalped",
+    "number": "55",
+    "url": "https://jock-archive.vercel.app",
+    "cover": {
+      "issue_id": "archive-1464",
+      "series": "Scalped",
+      "number": "55",
+      "title": "",
+      "variant": "",
+      "cover_date": "2012-02-01",
+      "publisher": "Vertigo",
+      "deck": "Jock Archive (www.jockumentation.com)",
+      "image_url": "https://ayzoafyyseyaxersdebl.supabase.co/storage/v1/object/public/Jock/1464_Scalped.webp",
+      "url": "https://jock-archive.vercel.app",
+      "artist": "Jock"
+    },
+    "image": "public/posts/2026-12-22.jpg",
+    "caption": "public/posts/2026-12-22.txt",
+    "published": false
   }
 }

@@ -1,18 +1,17 @@
-# Next spotlight post: 2026-12-21
+# Next spotlight post: 2026-12-22
 
-![card](public/posts/2026-12-21.jpg)
+![card](public/posts/2026-12-22.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: BRIAN BOLLAND
+🎨 ARTIST SPOTLIGHT: JOCK
 
-Animal Man #40 (1991), cover by Brian Bolland.
-“Bear Claw Soup”
+Scalped #55 (2012), cover by Jock.
 
-Got a favourite Bolland cover? Drop it in the comments 👇
+Got a favourite Jock cover? Drop it in the comments 👇
 
-Cover image and issue details via Comic Vine (comicvine.gamespot.com).
+Cover image and details via the Jock Archive (www.jockumentation.com).
 
-#brianbolland #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#jock #jockart #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
