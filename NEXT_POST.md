@@ -1,17 +1,18 @@
-# Next spotlight post: 2026-12-22
+# Next spotlight post: 2026-12-23
 
-![card](public/posts/2026-12-22.jpg)
+![card](public/posts/2026-12-23.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: JOCK
+🎨 ARTIST SPOTLIGHT: FRANK MILLER
 
-Scalped #55 (2012), cover by Jock.
+Daredevil #181 (1982), cover by Frank Miller.
+“Last Hand”
 
-Got a favourite Jock cover? Drop it in the comments 👇
+Got a favourite Miller cover? Drop it in the comments 👇
 
-Cover image and details via the Jock Archive (www.jockumentation.com).
+Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#jock #jockart #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#frankmiller #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```

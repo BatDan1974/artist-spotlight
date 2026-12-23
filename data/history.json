@@ -210,5 +210,28 @@
     "caption": "public/posts/2026-12-22.txt",
     "published": true,
     "media_id": "18115847189246321"
+  },
+  "2026-12-23": {
+    "kind": "spotlight",
+    "artist": "Frank Miller",
+    "issue_id": 22077,
+    "series": "Daredevil",
+    "number": "181",
+    "url": "https://comicvine.gamespot.com/daredevil-181-last-hand/4000-22077/",
+    "cover": {
+      "issue_id": 22077,
+      "series": "Daredevil",
+      "number": "181",
+      "title": "Last Hand",
+      "cover_date": "1982-04-01",
+      "publisher": "Marvel",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/8/84205/4034296-dd181nm94m051.jpg",
+      "url": "https://comicvine.gamespot.com/daredevil-181-last-hand/4000-22077/",
+      "artist": "Frank Miller"
+    },
+    "image": "public/posts/2026-12-23.jpg",
+    "caption": "public/posts/2026-12-23.txt",
+    "published": false
   }
 }
