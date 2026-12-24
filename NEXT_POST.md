@@ -1,18 +1,18 @@
-# Next spotlight post: 2026-12-23
+# Next spotlight post: 2026-12-24
 
-![card](public/posts/2026-12-23.jpg)
+![card](public/posts/2026-12-24.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: FRANK MILLER
+🎨 ARTIST SPOTLIGHT: MIKE ALLRED
 
-Daredevil #181 (1982), cover by Frank Miller.
-“Last Hand”
+Madman Comics #1 (1994), cover by Mike Allred.
+“Crash Course for the Ravers”
 
-Got a favourite Miller cover? Drop it in the comments 👇
+Got a favourite Allred cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#frankmiller #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#mikeallred #allred #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```

@@ -234,5 +234,28 @@
     "caption": "public/posts/2026-12-23.txt",
     "published": true,
     "media_id": "18122820740126207"
+  },
+  "2026-12-24": {
+    "kind": "spotlight",
+    "artist": "Mike Allred",
+    "issue_id": 38877,
+    "series": "Madman Comics",
+    "number": "1",
+    "url": "https://comicvine.gamespot.com/madman-comics-1-crash-course-for-the-ravers/4000-38877/",
+    "cover": {
+      "issue_id": 38877,
+      "series": "Madman Comics",
+      "number": "1",
+      "title": "Crash Course for the Ravers",
+      "cover_date": "1994-04-01",
+      "publisher": "Dark Horse Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/4/34802-5391-38877-1-madman-comics.jpg",
+      "url": "https://comicvine.gamespot.com/madman-comics-1-crash-course-for-the-ravers/4000-38877/",
+      "artist": "Mike Allred"
+    },
+    "image": "public/posts/2026-12-24.jpg",
+    "caption": "public/posts/2026-12-24.txt",
+    "published": false
   }
 }
