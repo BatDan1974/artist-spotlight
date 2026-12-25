@@ -258,5 +258,28 @@
     "caption": "public/posts/2026-12-24.txt",
     "published": true,
     "media_id": "18103421240466721"
+  },
+  "2026-12-25": {
+    "kind": "spotlight",
+    "artist": "Neal Adams",
+    "issue_id": 112649,
+    "series": "Detective Comics",
+    "number": "397",
+    "url": "https://comicvine.gamespot.com/detective-comics-397-paint-a-picture-of-peril-the-/4000-112649/",
+    "cover": {
+      "issue_id": 112649,
+      "series": "Detective Comics",
+      "number": "397",
+      "title": "Paint A Picture of Peril!; The Hollow Man",
+      "cover_date": "1970-03-01",
+      "publisher": "DC Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/6060/163953-18058-112649-1-detective-comics.JPG",
+      "url": "https://comicvine.gamespot.com/detective-comics-397-paint-a-picture-of-peril-the-/4000-112649/",
+      "artist": "Neal Adams"
+    },
+    "image": "public/posts/2026-12-25.jpg",
+    "caption": "public/posts/2026-12-25.txt",
+    "published": false
   }
 }
