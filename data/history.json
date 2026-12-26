@@ -282,5 +282,28 @@
     "caption": "public/posts/2026-12-25.txt",
     "published": true,
     "media_id": "18364990591173178"
+  },
+  "2026-12-26": {
+    "kind": "spotlight",
+    "artist": "Norm Breyfogle",
+    "issue_id": 113062,
+    "series": "Detective Comics",
+    "number": "608",
+    "url": "https://comicvine.gamespot.com/detective-comics-608-anarky-in-gotham-city-part-on/4000-113062/",
+    "cover": {
+      "issue_id": 113062,
+      "series": "Detective Comics",
+      "number": "608",
+      "title": "Anarky in Gotham City, Part One: Letters to the Editor",
+      "cover_date": "1989-11-01",
+      "publisher": "DC Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/6060/167353-18058-113062-1-detective-comics.jpg",
+      "url": "https://comicvine.gamespot.com/detective-comics-608-anarky-in-gotham-city-part-on/4000-113062/",
+      "artist": "Norm Breyfogle"
+    },
+    "image": "public/posts/2026-12-26.jpg",
+    "caption": "public/posts/2026-12-26.txt",
+    "published": false
   }
 }

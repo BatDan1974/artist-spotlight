@@ -1,18 +1,18 @@
-# Next spotlight post: 2026-12-25
+# Next spotlight post: 2026-12-26
 
-![card](public/posts/2026-12-25.jpg)
+![card](public/posts/2026-12-26.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: NEAL ADAMS
+🎨 ARTIST SPOTLIGHT: NORM BREYFOGLE
 
-Detective Comics #397 (1970), cover by Neal Adams.
-“Paint A Picture of Peril!; The Hollow Man”
+Detective Comics #608 (1989), cover by Norm Breyfogle.
+“Anarky in Gotham City, Part One: Letters to the Editor”
 
-Got a favourite Adams cover? Drop it in the comments 👇
+Got a favourite Breyfogle cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#nealadams #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#normbreyfogle #breyfogle #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
