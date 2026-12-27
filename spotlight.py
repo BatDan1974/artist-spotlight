@@ -174,9 +174,15 @@ def person_issue_ids(pid: int) -> list[int]:
 ISSUE_FIELDS = "id,name,issue_number,cover_date,store_date,image,associated_images,volume,person_credits,deck,site_detail_url"
 
 
-def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "", hint: str = "", image: str = "") -> dict | None:
+COLLECTED = re.compile(r"\b(hc|tpb|hardcover|paperback|trade|omnibus|compendium|collection|collected|deluxe|absolute|vol\.?|volume|book)\b", re.I)
+
+
+def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "", hint: str = "", image: str = "",
+                     allow_collected: bool = False) -> dict | None:
     """Card details for an issue, or None if Comic Vine doesn't confirm this artist drew its cover."""
     issue = cv_get(f"issue/4000-{iid}/", field_list=ISSUE_FIELDS)["results"]
+    if not allow_collected and COLLECTED.search(clean_text(issue.get("name"))):
+        return None  # hardcovers, trades and other collected editions aren't spotlight material
     roles = [c.get("role", "") for c in issue.get("person_credits") or [] if int(c.get("id") or 0) == pid]
     credited = any("cover" in r.lower() for r in roles)
     img = (image or cover_image_for(issue, pid, slot["artist"], hint)) if credited else None
@@ -190,7 +196,7 @@ def cover_from_issue(iid: int, pid: int, slot: dict, note: str = "", hint: str =
     title = clean_text(issue.get("name"))
     if title.lower().replace("#", "").strip() == f"{vol.get('name', '')} {issue.get('issue_number', '')}".lower().strip():
         title = ""  # Comic Vine sometimes just repeats "Series 32" as the story title
-    if re.fullmatch(r"(part|chapter|book)\s+\w+", title, re.I):
+    if re.fullmatch(r"(part|chapter|book)\s+\w+", title, re.I) or COLLECTED.search(title):
         title = ""
     return {
         "issue_id": issue["id"],
@@ -285,7 +291,7 @@ def pick_curated(slot: dict, entries: list[dict], used: set[int], pid: int, max_
     for e in pool[:max_tries]:
         vid = find_volume(e["series"], e["year"])
         iid = find_issue(vid, e["issue"]) if vid else None
-        cover = cover_from_issue(iid, pid, slot, e["note"], e.get("variant", ""), e.get("image", "")) if iid and iid not in used else None
+        cover = cover_from_issue(iid, pid, slot, e["note"], e.get("variant", ""), e.get("image", ""), True) if iid and iid not in used else None
         key = f"{e['series']}|{e['year']}|{e['issue']}"
         done.add(key)
         if cover:
