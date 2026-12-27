@@ -328,6 +328,7 @@
     },
     "image": "public/posts/2026-12-27.jpg",
     "caption": "public/posts/2026-12-27.txt",
-    "published": false
+    "published": true,
+    "media_id": "18125633089752124"
   }
 }
