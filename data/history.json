@@ -330,5 +330,28 @@
     "caption": "public/posts/2026-12-27.txt",
     "published": true,
     "media_id": "18125633089752124"
+  },
+  "2026-12-28": {
+    "kind": "spotlight",
+    "artist": "Brian Bolland",
+    "issue_id": 36815,
+    "series": "Animal Man",
+    "number": "56",
+    "url": "https://comicvine.gamespot.com/animal-man-56-flesh-and-blood-part-six-incarnate-p/4000-36815/",
+    "cover": {
+      "issue_id": 36815,
+      "series": "Animal Man",
+      "number": "56",
+      "title": "Flesh and Blood, Part Six: Incarnate; Part Seven: Metamorphosis",
+      "cover_date": "1993-02-01",
+      "publisher": "DC Comics",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/3/31666/2401399-cover.jpg",
+      "url": "https://comicvine.gamespot.com/animal-man-56-flesh-and-blood-part-six-incarnate-p/4000-36815/",
+      "artist": "Brian Bolland"
+    },
+    "image": "public/posts/2026-12-28.jpg",
+    "caption": "public/posts/2026-12-28.txt",
+    "published": false
   }
 }
