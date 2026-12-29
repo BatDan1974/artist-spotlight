@@ -354,5 +354,29 @@
     "caption": "public/posts/2026-12-28.txt",
     "published": true,
     "media_id": "18082747826583630"
+  },
+  "2026-12-29": {
+    "kind": "spotlight",
+    "artist": "Jock",
+    "issue_id": "archive-1028",
+    "series": "Batman: Volume 1",
+    "number": "649",
+    "url": "https://jock-archive.vercel.app",
+    "cover": {
+      "issue_id": "archive-1028",
+      "series": "Batman: Volume 1",
+      "number": "649",
+      "title": "",
+      "variant": "",
+      "cover_date": "2006-03-01",
+      "publisher": "DC",
+      "deck": "Jock Archive (www.jockumentation.com)",
+      "image_url": "https://ayzoafyyseyaxersdebl.supabase.co/storage/v1/object/public/Jock/1028_Batman__Volume_1.webp",
+      "url": "https://jock-archive.vercel.app",
+      "artist": "Jock"
+    },
+    "image": "public/posts/2026-12-29.jpg",
+    "caption": "public/posts/2026-12-29.txt",
+    "published": false
   }
 }

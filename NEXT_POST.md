@@ -1,18 +1,17 @@
-# Next spotlight post: 2026-12-28
+# Next spotlight post: 2026-12-29
 
-![card](public/posts/2026-12-28.jpg)
+![card](public/posts/2026-12-29.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: BRIAN BOLLAND
+🎨 ARTIST SPOTLIGHT: JOCK
 
-Animal Man #56 (1993), cover by Brian Bolland.
-“Flesh and Blood, Part Six: Incarnate; Part Seven: Metamorphosis”
+Batman: Volume 1 #649 (2006), cover by Jock.
 
-Got a favourite Bolland cover? Drop it in the comments 👇
+Got a favourite Jock cover? Drop it in the comments 👇
 
-Cover image and issue details via Comic Vine (comicvine.gamespot.com).
+Cover image and details via the Jock Archive (www.jockumentation.com).
 
-#brianbolland #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#jock #jockart #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
