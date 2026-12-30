@@ -1,17 +1,18 @@
-# Next spotlight post: 2026-12-29
+# Next spotlight post: 2026-12-30
 
-![card](public/posts/2026-12-29.jpg)
+![card](public/posts/2026-12-30.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: JOCK
+🎨 ARTIST SPOTLIGHT: FRANK MILLER
 
-Batman: Volume 1 #649 (2006), cover by Jock.
+Daredevil #176 (1981), cover by Frank Miller.
+“Hunters”
 
-Got a favourite Jock cover? Drop it in the comments 👇
+Got a favourite Miller cover? Drop it in the comments 👇
 
-Cover image and details via the Jock Archive (www.jockumentation.com).
+Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#jock #jockart #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#frankmiller #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```

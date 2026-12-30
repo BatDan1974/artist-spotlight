@@ -379,5 +379,28 @@
     "caption": "public/posts/2026-12-29.txt",
     "published": true,
     "media_id": "18229710958352588"
+  },
+  "2026-12-30": {
+    "kind": "spotlight",
+    "artist": "Frank Miller",
+    "issue_id": 21657,
+    "series": "Daredevil",
+    "number": "176",
+    "url": "https://comicvine.gamespot.com/daredevil-176-hunters/4000-21657/",
+    "cover": {
+      "issue_id": 21657,
+      "series": "Daredevil",
+      "number": "176",
+      "title": "Hunters",
+      "cover_date": "1981-11-01",
+      "publisher": "Marvel",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/8/84205/3708892-%24_57.jpg",
+      "url": "https://comicvine.gamespot.com/daredevil-176-hunters/4000-21657/",
+      "artist": "Frank Miller"
+    },
+    "image": "public/posts/2026-12-30.jpg",
+    "caption": "public/posts/2026-12-30.txt",
+    "published": false
   }
 }
