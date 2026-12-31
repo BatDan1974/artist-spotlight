@@ -403,5 +403,28 @@
     "caption": "public/posts/2026-12-30.txt",
     "published": true,
     "media_id": "18448429603181969"
+  },
+  "2026-12-31": {
+    "kind": "spotlight",
+    "artist": "Mike Allred",
+    "issue_id": 108666,
+    "series": "X-Statix",
+    "number": "19",
+    "url": "https://comicvine.gamespot.com/x-statix-19-the-cure-part-one-miracles-and-wonders/4000-108666/",
+    "cover": {
+      "issue_id": 108666,
+      "series": "X-Statix",
+      "number": "19",
+      "title": "The Cure Part One: Miracles And Wonders",
+      "cover_date": "2004-04-01",
+      "publisher": "Marvel",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/6/67663/3417324-19.jpg",
+      "url": "https://comicvine.gamespot.com/x-statix-19-the-cure-part-one-miracles-and-wonders/4000-108666/",
+      "artist": "Mike Allred"
+    },
+    "image": "public/posts/2026-12-31.jpg",
+    "caption": "public/posts/2026-12-31.txt",
+    "published": false
   }
 }

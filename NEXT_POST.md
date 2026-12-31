@@ -1,18 +1,18 @@
-# Next spotlight post: 2026-12-30
+# Next spotlight post: 2026-12-31
 
-![card](public/posts/2026-12-30.jpg)
+![card](public/posts/2026-12-31.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: FRANK MILLER
+🎨 ARTIST SPOTLIGHT: MIKE ALLRED
 
-Daredevil #176 (1981), cover by Frank Miller.
-“Hunters”
+X-Statix #19 (2004), cover by Mike Allred.
+“The Cure Part One: Miracles And Wonders”
 
-Got a favourite Miller cover? Drop it in the comments 👇
+Got a favourite Allred cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#frankmiller #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#mikeallred #allred #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```
