@@ -1,17 +1,18 @@
-# Next spotlight post: 2027-01-01
+# Next spotlight post: 2027-01-02
 
-![card](public/posts/2027-01-01.jpg)
+![card](public/posts/2027-01-02.jpg)
 
 ## Caption
 
 ```
-🎨 ARTIST SPOTLIGHT: NEAL ADAMS
+🎨 ARTIST SPOTLIGHT: NORM BREYFOGLE
 
-Batman: Odyssey #1 (2010), cover by Neal Adams.
+Prime #5 (1993), cover by Norm Breyfogle.
+“"Villains" / "The Sorcerer"”
 
-Got a favourite Adams cover? Drop it in the comments 👇
+Got a favourite Breyfogle cover? Drop it in the comments 👇
 
 Cover image and issue details via Comic Vine (comicvine.gamespot.com).
 
-#nealadams #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
+#normbreyfogle #breyfogle #artistspotlight #comicart #comiccovers #coverart #comicbooks #comiccollector #comicsofinstagram
 ```

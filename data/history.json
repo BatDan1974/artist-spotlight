@@ -451,5 +451,28 @@
     "caption": "public/posts/2027-01-01.txt",
     "published": true,
     "media_id": "18143091490778923"
+  },
+  "2027-01-02": {
+    "kind": "spotlight",
+    "artist": "Norm Breyfogle",
+    "issue_id": 37933,
+    "series": "Prime",
+    "number": "5",
+    "url": "https://comicvine.gamespot.com/prime-5-villains-the-sorcerer/4000-37933/",
+    "cover": {
+      "issue_id": 37933,
+      "series": "Prime",
+      "number": "5",
+      "title": "\"Villains\" / \"The Sorcerer\"",
+      "cover_date": "1993-10-01",
+      "publisher": "Malibu",
+      "deck": "",
+      "image_url": "https://comicvine.gamespot.com/a/uploads/original/0/4/33976-5148-37933-1-prime.jpg",
+      "url": "https://comicvine.gamespot.com/prime-5-villains-the-sorcerer/4000-37933/",
+      "artist": "Norm Breyfogle"
+    },
+    "image": "public/posts/2027-01-02.jpg",
+    "caption": "public/posts/2027-01-02.txt",
+    "published": false
   }
 }
