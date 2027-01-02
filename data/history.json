@@ -473,6 +473,7 @@
     },
     "image": "public/posts/2027-01-02.jpg",
     "caption": "public/posts/2027-01-02.txt",
-    "published": false
+    "published": true,
+    "media_id": "18112642417980760"
   }
 }
